@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PulseFlow — Modern SaaS Landing Page Template (Reusable Demo)</title>
+  <style>
+    :root {
+      --bg: #070b14; --panel: #101727; --border: #22304d;
+      --text: #f8fafc; --muted: #94a3b8; --brand: #38bdf8; --brand2: #818cf8; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+      background: radial-gradient(circle at 80% 0%, #172554 0%, var(--bg) 42%);
+      color: var(--text); line-height: 1.6;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 0 22px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 22px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: -0.02em; }
+    .brand span { color: var(--brand); }
+    .nav-links { display: flex; gap: 22px; align-items: center; font-size: 0.92rem; }
+    .nav-links a { color: var(--muted); text-decoration: none; }
+    .nav-links a:hover { color: var(--text); }
+    .btn {
+      display: inline-block; padding: 11px 20px; border-radius: 10px;
+      font-weight: 600; font-size: 0.94rem; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--brand), var(--brand2)); color: #051020; }
+    .btn-outline { background: var(--panel); color: var(--text); border: 1px solid var(--border); }
+    .hero { text-align: center; padding: 72px 0 54px; }
+    .pill {
+      display: inline-block; font-size: 0.82rem; color: var(--ok);
+      background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3);
+      padding: 5px 14px; border-radius: 999px; margin-bottom: 20px; font-weight: 600;
+    }
+    h1 {
+      font-size: clamp(2.1rem, 5vw, 3.5rem); line-height: 1.12;
+      letter-spacing: -0.03em; max-width: 780px; margin: 0 auto 18px;
+    }
+    h1 span { background: linear-gradient(90deg, var(--brand), var(--brand2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .hero p { color: var(--muted); font-size: 1.1rem; max-width: 620px; margin: 0 auto 30px; }
+    .cta { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+    .metrics {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+      gap: 16px; margin-top: 48px; text-align: left;
+    }
+    .metric {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 14px; padding: 20px;
+    }
+    .metric strong { font-size: 1.6rem; display: block; color: var(--brand); }
+    .metric span { color: var(--muted); font-size: 0.88rem; }
+    .section { padding: 48px 0; }
+    .section h2 { font-size: 1.65rem; text-align: center; margin-bottom: 10px; }
+    .sub { color: var(--muted); text-align: center; margin-bottom: 32px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--panel); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .price-card { display: flex; flex-direction: column; justify-content: space-between; }
+    .price-card.featured { border-color: var(--brand); box-shadow: 0 0 0 1px rgba(56,189,248,0.25); }
+    .price { font-size: 2rem; font-weight: 800; margin: 14px 0; }
+    .price small { font-size: 0.9rem; font-weight: 500; color: var(--muted); }
+    ul { list-style: none; margin: 12px 0 22px; color: var(--muted); font-size: 0.92rem; }
+    ul li { margin-bottom: 8px; }
+    ul li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 0 48px; text-align: center; color: var(--muted); font-size: 0.88rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <nav>
+      <div class="brand">Pulse<span>Flow</span></div>
+      <div class="nav-links">
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a class="btn btn-primary" href="#pricing">Start Free</a>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div class="pill">Responsive SaaS Landing Page Demo · Built by Ziyu</div>
+      <h1>Automate Messy Ops Into <span>One-Click Pipelines</span></h1>
+      <p>Clean, zero-bloat responsive SaaS landing template built for fast loading, high mobile readability, and instant static deployment.</p>
+      <div class="cta">
+        <a class="btn btn-primary" href="#pricing">Get Started Free</a>
+        <a class="btn btn-outline" href="https://lonelyziyu.github.io/ziyu-dev-portfolio/">Back to Portfolio</a>
+      </div>
+      <div class="metrics">
+        <div class="metric"><strong>&lt;0.4s</strong><span>First contentful paint</span></div>
+        <div class="metric"><strong>100%</strong><span>Mobile &amp; tablet responsive</span></div>
+        <div class="metric"><strong>Zero</strong><span>Heavy runtime dependencies</span></div>
+        <div class="metric"><strong>24h</strong><span>Custom build turnaround</span></div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <h2>Engineered for Clarity &amp; Conversion</h2>
+      <p class="sub">Drop-in modular layout sections ready for any SaaS, AI tool, or developer product.</p>
+      <div class="grid-3">
+        <div class="card">
+          <h3>Mobile-First Grid</h3>
+          <p>Fluid CSS grid &amp; clamp typography that adapts cleanly from 360px phones to 4K monitors without horizontal overflow.</p>
+        </div>
+        <div class="card">
+          <h3>Bilingual Ready</h3>
+          <p>Clean semantic structure built to support EN/ZH localization toggles without layout shifts or clipped buttons.</p>
+        </div>
+        <div class="card">
+          <h3>Instant Deployment</h3>
+          <p>Pure static HTML/CSS ready for GitHub Pages, Cloudflare Pages, or Vercel in under 60 seconds.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="pricing">
+      <h2>Simple, Transparent Pricing</h2>
+      <p class="sub">Interactive-ready pricing cards designed to highlight your core plan cleanly.</p>
+      <div class="grid-3">
+        <div class="card price-card">
+          <div>
+            <h3>Starter</h3>
+            <div class="price">$19<small>/mo</small></div>
+            <ul><li>5 automated workflows</li><li>CSV &amp; JSON export</li><li>Email support</li></ul>
+          </div>
+          <a class="btn btn-outline" style="text-align:center;" href="#">Choose Starter</a>
+        </div>
+        <div class="card price-card featured">
+          <div>
+            <h3>Pro</h3>
+            <div class="price">$49<small>/mo</small></div>
+            <ul><li>Unlimited workflows</li><li>Webhooks &amp; REST API</li><li>Priority 24h support</li></ul>
+          </div>
+          <a class="btn btn-primary" style="text-align:center;" href="#">Start Pro Trial</a>
+        </div>
+        <div class="card price-card">
+          <div>
+            <h3>Team</h3>
+            <div class="price">$129<small>/mo</small></div>
+            <ul><li>10 team seats</li><li>Custom integrations</li><li>Dedicated SLA</li></ul>
+          </div>
+          <a class="btn btn-outline" style="text-align:center;" href="#">Contact Sales</a>
+        </div>
+      </div>
+    </section>
+
+    <footer>Responsive SaaS Landing Template · Reusable Demo by Ziyu</footer>
+  </div>
+</body>
+</html>
