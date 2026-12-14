@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RingIgnite — Interactive BYO-Twilio Hero &amp; zh-CN Preview (by Ziyu)</title>
+  <style>
+    :root {
+      --bg: #070b14; --panel: #111827; --border: #24334d;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: radial-gradient(circle at 80% 0%, #0f2942 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.6;
+    }
+    .banner {
+      background: rgba(56,189,248,0.12); border-bottom: 1px solid rgba(56,189,248,0.28);
+      padding: 10px 18px; text-align: center; font-size: 0.85rem; color: #bae6fd;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 26px 22px 54px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 30px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .lang-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.16; margin-bottom: 12px; }
+    h1 span { color: var(--accent); }
+    .sub { color: var(--muted); max-width: 720px; margin-bottom: 26px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; }
+    .slider { margin-bottom: 16px; }
+    .slider label { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    .slider strong { color: var(--text); }
+    input[type=range] { width: 100%; }
+    .compare { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 12px; }
+    .box { background: #0b1220; border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .box.win { border-color: var(--ok); }
+    .box small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .box strong { font-size: 1.4rem; }
+    .ivr-step {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 12px; padding: 12px 14px;
+      margin-bottom: 10px; font-size: 0.88rem; cursor: pointer;
+    }
+    .ivr-step.active { border-color: var(--accent); background: rgba(56,189,248,0.08); }
+    .ivr-out {
+      margin-top: 12px; padding: 12px 14px; border-radius: 10px;
+      background: rgba(52,211,153,0.09); border: 1px solid rgba(52,211,153,0.3);
+      font-size: 0.86rem; color: #a7f3d0;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Interactive BYO-Twilio Hero &amp; Simplified Chinese (<code>zh-CN</code>) Preview built by Ziyu for <strong>ringignite.com</strong> — Built for cross-border teams calling US/UK/AU clients.
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">Ring<span>Ignite</span> · Interactive Concept</div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">Switch to English (EN)</button>
+    </header>
+
+    <h1 id="h1">绑定你自己的 Twilio，<span>0% 话费加价</span> 打造出海团队商务电话</h1>
+    <p class="sub" id="sub">Solo 仅需 $5/月、Business $9.99/人/月，14 天免费试用无需绑卡。一键拥有美/英/澳本地商务号码、团队共享收件箱与多级语音导航（IVR），彻底告别传统云呼叫中心的高额话费加价。</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="p1">1. BYO Twilio 0% 加价月度省钱对比</h2>
+        <div class="slider">
+          <label><span id="lUsers">团队坐席人数</span><strong id="vUsers">5 Users</strong></label>
+          <input type="range" id="users" min="1" max="30" value="5" oninput="calc()" />
+        </div>
+        <div class="slider">
+          <label><span id="lMins">月度国际通话分钟数</span><strong id="vMins">2,000 mins</strong></label>
+          <input type="range" id="mins" min="200" max="10000" step="200" value="2000" oninput="calc()" />
+        </div>
+        <div class="compare">
+          <div class="box win">
+            <small id="s1">RingIgnite + 自有 Twilio</small>
+            <strong id="riCost" style="color:var(--ok);">$78/mo</strong>
+          </div>
+          <div class="box">
+            <small id="s2">传统云电话 (如 $25/席 + 话费加价)</small>
+            <strong id="oldCost" style="color:#f87171;">$195/mo</strong>
+          </div>
+        </div>
+        <div class="ivr-out" id="saveOut">每年预计节省 $1,404（按年付 Business $99/人/年更省！）</div>
+      </div>
+
+      <div class="card">
+        <h2 id="p2">2. 交互式团队 IVR 与共享收件箱预览</h2>
+        <div class="ivr-step active" onclick="pickIvr(0, this)"><b>Press 1 · Sales (US/UK/AU)</b> — Ring Sales Team Shared Inbox</div>
+        <div class="ivr-step" onclick="pickIvr(1, this)"><b>Press 2 · Customer Support</b> — Route to On-Call Support + Auto-SMS</div>
+        <div class="ivr-step" onclick="pickIvr(2, this)"><b>After Hours</b> — Voicemail Transcription -> Slack / Email Alert</div>
+        <div class="ivr-out" id="ivrOut"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let zh = true;
+    const ivrMsgs = {
+      zh: [
+        '✓ 来电自动显示 US 本地来电归属与历史记录，团队 5 位成员共享接听与回拨，通话直走你的 Twilio 成本价（~$0.014/分钟）。',
+        '✓ 自动分配给当前值班客服，若 20 秒未接自动触发短信回访，防止海外高意向客户流失。',
+        '✓ 非工作时间自动录留语音并转文字推送到团队邮箱，明天上班一键原号回拨。'
+      ],
+      en: [
+        '✓ Instant local caller ID + shared team ring group across 5 seats, billed at raw Twilio cost (~$0.014/min, 0% markup).',
+        '✓ Routes to on-call support with automatic missed-call SMS follow-up after 20s so zero leads slip through.',
+        '✓ Captures after-hours voicemail with instant transcript alert so your team calls back from the same business number.'
+      ]
+    };
+    let curIvr = 0;
+    function pickIvr(i, el) {
+      curIvr = i;
+      document.querySelectorAll('.ivr-step').forEach(s => s.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('ivrOut').textContent = ivrMsgs[zh ? 'zh' : 'en'][i];
+    }
+    function calc() {
+      const u = Number(document.getElementById('users').value);
+      const m = Number(document.getElementById('mins').value);
+      document.getElementById('vUsers').textContent = `${u} ${zh ? '人' : 'Users'}`;
+      document.getElementById('vMins').textContent = `${m.toLocaleString()} mins`;
+      const seat = u === 1 ? 5 : u * 9.99;
+      const ri = Math.round(seat + m * 0.014);
+      const old = Math.round(u * 25 + m * 0.035);
+      const saveYr = Math.max(0, (old - ri) * 12);
+      document.getElementById('riCost').textContent = `$${ri}/mo`;
+      document.getElementById('oldCost').textContent = `$${old}/mo`;
+      document.getElementById('saveOut').textContent = zh
+        ? `每年预计节省 $${saveYr.toLocaleString()} USD（0% 话费加价，14 天免费试用无需绑卡）`
+        : `Estimated annual savings: $${saveYr.toLocaleString()}/yr (0% Twilio markup · 14-day free trial, no card required)`;
+    }
+    function toggleLang() {
+      zh = !zh;
+      document.getElementById('langBtn').textContent = zh ? 'Switch to English (EN)' : '切换简体中文 (zh-CN)';
+      document.getElementById('h1').innerHTML = zh
+        ? '绑定你自己的 Twilio，<span>0% 话费加价</span> 打造出海团队商务电话'
+        : 'Business Phone on Your Own Twilio — <span>0% Usage Markup</span>';
+      document.getElementById('sub').textContent = zh
+        ? 'Solo 仅需 $5/月、Business $9.99/人/月，14 天免费试用无需绑卡。一键拥有美/英/澳本地商务号码、团队共享收件箱与多级语音导航（IVR）。'
+        : 'Solo $5/mo, Business $9.99/user/mo, 14-day free trial with no credit card. Call US, UK & AU clients with shared inboxes and IVR at raw Twilio rates.';
+      document.getElementById('p1').textContent = zh ? '1. BYO Twilio 0% 加价月度省钱对比' : '1. BYO Twilio 0%-Markup Savings Estimator';
+      document.getElementById('p2').textContent = zh ? '2. 交互式团队 IVR 与共享收件箱预览' : '2. Interactive IVR & Shared Inbox Preview';
+      document.getElementById('lUsers').textContent = zh ? '团队坐席人数' : 'Team seats';
+      document.getElementById('lMins').textContent = zh ? '月度国际通话分钟数' : 'Monthly call minutes';
+      calc();
+      pickIvr(curIvr);
+    }
+    calc();
+    pickIvr(0);
+  </script>
+</body>
+</html>
