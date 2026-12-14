@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Agentscm.ai — Above-the-Fold Collision Demo & Bilingual Pricing Preview (by Ziyu)</title>
+  <style>
+    :root {
+      --bg: #080c15; --panel: #111827; --border: #25334d;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --warn: #f59e0b; --danger: #f87171; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: radial-gradient(circle at 85% 0%, #1e293b 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.6;
+    }
+    .banner {
+      background: rgba(56,189,248,0.12); border-bottom: 1px solid rgba(56,189,248,0.28);
+      padding: 10px 18px; text-align: center; font-size: 0.85rem; color: #bae6fd;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 28px 22px 56px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .lang-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 12px; }
+    h1 span { color: var(--accent); }
+    .sub { color: var(--muted); max-width: 720px; margin-bottom: 26px; }
+    .term {
+      background: #060a12; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 28px;
+    }
+    .term-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; flex-wrap: wrap; gap: 10px; }
+    .cmd { font-family: ui-monospace, Menlo, monospace; color: #7dd3fc; font-size: 0.92rem; }
+    .btn {
+      background: var(--accent); color: #051120; border: none; padding: 8px 14px;
+      border-radius: 8px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
+    pre {
+      font-family: ui-monospace, Menlo, monospace; font-size: 0.84rem; line-height: 1.65;
+      color: #e2e8f0; overflow-x: auto; white-space: pre-wrap;
+    }
+    .ok { color: var(--ok); } .warn { color: var(--warn); } .bad { color: var(--danger); }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+    @media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px;
+    }
+    .card.pro { border-color: var(--accent); }
+    .card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .price { font-size: 1.45rem; font-weight: 800; color: var(--accent); margin-bottom: 12px; }
+    ul { list-style: none; color: var(--muted); font-size: 0.92rem; }
+    ul li { margin-bottom: 8px; }
+    ul li::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Above-the-Fold CLI Collision Preview + Transparent Tier Comparison built by Ziyu for <strong>agentscm.ai</strong> (EN / <code>zh-CN</code>).
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">agent<span>scm</span>.ai · Hero &amp; Pricing Concept</div>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">切换简体中文 (zh-CN)</button>
+    </header>
+
+    <h1 id="h1">Stop Parallel Coding Agents From <span>Colliding in CI</span></h1>
+    <p class="sub" id="sub">Detect overlapping file edits across Claude Code, Codex, Copilot, and Antigravity worktrees before PRs duplicate work and burn runner minutes.</p>
+
+    <div class="term">
+      <div class="term-head">
+        <div class="cmd">$ npx agentscm collisions --worktrees</div>
+        <button class="btn" id="runBtn" onclick="simulate()">Run Collision Check</button>
+      </div>
+      <pre id="termOut"></pre>
+    </div>
+
+    <div class="grid-2">
+      <div class="card">
+        <h3 id="t1">Community Edition (Self-Hosted)</h3>
+        <div class="price" id="p1">Free / Open Source</div>
+        <ul>
+          <li id="a1">Local worktree collision detection via CLI</li>
+          <li id="a2">30-day session &amp; overlap history</li>
+          <li id="a3">Works with Claude Code, Codex, Copilot &amp; Antigravity</li>
+        </ul>
+      </div>
+      <div class="card pro">
+        <h3 id="t2">Hosted Pro / Team (app.agentscm.ai)</h3>
+        <div class="price" id="p2">Closed Beta → Pro / Team</div>
+        <ul>
+          <li id="b1">Up to 3-year searchable agent conversation history</li>
+          <li id="b2">Cross-developer team overlap alerts before merge</li>
+          <li id="b3">CI/CD runner-minute savings analytics &amp; shared timelines</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let zh = false;
+    let step = 0;
+    const runs = [
+      `Scanning 3 active agent worktrees (claude-auth, codex-billing, agy-ui)...\n\n<span class="bad">✖ COLLISION DETECTED</span> in <b>src/api/session.ts</b> (lines 42–88)\n  ├─ worktree/claude-auth  (Claude Code · modified 4m ago)\n  └─ worktree/codex-billing (Codex · modified 2m ago)\n\n<span class="warn">⚠ Recommendation:</span> Rebase codex-billing on claude-auth before opening PR.\n<span class="ok">✓ Saved ~18 CI runner minutes &amp; prevented 1 duplicate PR rework.</span>`,
+      `Scanning 3 active agent worktrees after rebase...\n\n<span class="ok">✓ 0 overlapping files detected across all active agents.</span>\n  ├─ worktree/claude-auth   → src/api/session.ts\n  ├─ worktree/codex-billing → src/billing/webhook.ts\n  └─ worktree/agy-ui        → src/components/PricingCard.tsx\n\n<span class="ok">✓ Ready to push clean PRs in parallel.</span>`
+    ];
+    function simulate() {
+      document.getElementById('termOut').innerHTML = runs[step % runs.length];
+      step++;
+    }
+    function toggleLang() {
+      zh = !zh;
+      document.getElementById('langToggle').textContent = zh ? 'Switch to English (EN)' : '切换简体中文 (zh-CN)';
+      document.getElementById('h1').innerHTML = zh
+        ? '在 CI 报错之前，提前拦住 <span>并行 AI 编程 Agent 的代码冲突</span>'
+        : 'Stop Parallel Coding Agents From <span>Colliding in CI</span>';
+      document.getElementById('sub').textContent = zh
+        ? '自动监控 Claude Code、Codex、Copilot 与 Antigravity 多工作树的文件重叠修改，在提交 PR 前发出冲突预警，大幅减少返工与 CI Runner 费用浪费。'
+        : 'Detect overlapping file edits across Claude Code, Codex, Copilot, and Antigravity worktrees before PRs duplicate work and burn runner minutes.';
+      document.getElementById('runBtn').textContent = zh ? '模拟运行冲突检测' : 'Run Collision Check';
+      document.getElementById('t1').textContent = zh ? '社区版（本地自托管）' : 'Community Edition (Self-Hosted)';
+      document.getElementById('p1').textContent = zh ? '免费 / 开源' : 'Free / Open Source';
+      document.getElementById('a1').textContent = zh ? '通过 CLI 一键检测本地多 worktree 文件冲突' : 'Local worktree collision detection via CLI';
+      document.getElementById('a2').textContent = zh ? '支持 30 天历史记录回溯' : '30-day session & overlap history';
+      document.getElementById('a3').textContent = zh ? '兼容 Claude Code、Codex、Copilot 与 Antigravity' : 'Works with Claude Code, Codex, Copilot & Antigravity';
+      document.getElementById('t2').textContent = zh ? '云端托管 Pro / Team 版' : 'Hosted Pro / Team (app.agentscm.ai)';
+      document.getElementById('p2').textContent = zh ? '内测中 → Pro / Team 付费计划' : 'Closed Beta → Pro / Team';
+      document.getElementById('b1').textContent = zh ? '长达 3 年的可检索 Agent 协作对话历史' : 'Up to 3-year searchable agent conversation history';
+      document.getElementById('b2').textContent = zh ? '跨成员实时文件修改冲突预警' : 'Cross-developer team overlap alerts before merge';
+      document.getElementById('b3').textContent = zh ? 'CI/CD 算力节省统计与团队共享时间线' : 'CI/CD runner-minute savings analytics & shared timelines';
+    }
+    simulate();
+  </script>
+</body>
+</html>

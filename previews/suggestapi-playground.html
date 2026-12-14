@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SuggestAPI — Interactive Hero Query Playground & ROI Calculator (Concept by Ziyu)</title>
+  <style>
+    :root {
+      --bg: #070b14; --surface: #111827; --border: #24324c;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: radial-gradient(circle at 15% 0%, #172554 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.6;
+    }
+    .banner {
+      background: rgba(56,189,248,0.12); border-bottom: 1px solid rgba(56,189,248,0.28);
+      padding: 10px 18px; text-align: center; font-size: 0.85rem; color: #bae6fd;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 28px 22px 56px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 34px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .lang-btn {
+      background: var(--surface); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 12px; }
+    h1 span { color: var(--accent); }
+    .sub { color: var(--muted); max-width: 720px; margin-bottom: 28px; }
+    .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; }
+    .chips { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
+    .chip {
+      background: #0b1220; border: 1px solid var(--border); color: #cbd5e1;
+      padding: 6px 10px; border-radius: 8px; font-size: 0.8rem; cursor: pointer;
+    }
+    .chip:hover { border-color: var(--accent); color: var(--accent); }
+    input[type=text], input[type=range] { width: 100%; }
+    input[type=text] {
+      background: #090e1a; border: 1px solid var(--border); color: var(--text);
+      padding: 11px 13px; border-radius: 10px; font-size: 0.94rem; margin-bottom: 14px;
+    }
+    pre {
+      background: #080d18; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 14px; font-family: ui-monospace, Menlo, monospace; font-size: 0.82rem;
+      color: #a5f3fc; overflow-x: auto; min-height: 190px;
+    }
+    .slider-row { margin-bottom: 16px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    .slider-row label strong { color: var(--text); }
+    .roi-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 14px; }
+    .stat {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 12px; padding: 14px;
+    }
+    .stat small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .stat strong { font-size: 1.35rem; color: var(--ok); }
+    .note { margin-top: 16px; font-size: 0.84rem; color: var(--muted); }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Drop-in Hero Playground &amp; Chinese (<code>zh-CN</code>) Preview built by Ziyu for <strong>suggestapi.com</strong> — Zero dependencies, ready to embed above the fold.
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">Suggest<span>API</span> · Hero Playground Demo</div>
+      <button class="lang-btn" id="langToggle" onclick="toggleLang()">切换简体中文 (zh-CN)</button>
+    </header>
+
+    <h1 id="h1">Turn Natural-Language Shopping Queries Into <span>Cached, Structured Filters</span></h1>
+    <p class="sub" id="sub">Sits in front of Algolia, Typesense, Elasticsearch, or Shopify to extract constraints, edge-cache repeat intent, and expose your catalog to AI agents via MCP / ACP.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="p1">1. Live Intent Extraction Playground</h2>
+        <div class="chips">
+          <button class="chip" onclick="setQ('waterproof trail running shoes under $120 size 10')">Trail shoes &lt; $120</button>
+          <button class="chip" onclick="setQ('ergonomic standing desk white oak in stock fast shipping')">Standing desk in stock</button>
+          <button class="chip" onclick="setQ('usb-c mechanical keyboard quiet switches under $90')">Quiet keyboard &lt; $90</button>
+        </div>
+        <input type="text" id="qInput" value="waterproof trail running shoes under $120 size 10" oninput="parseQ()" />
+        <pre id="jsonOut"></pre>
+      </div>
+
+      <div class="card">
+        <h2 id="p2">2. Edge-Cache Latency &amp; Plan Estimator</h2>
+        <div class="slider-row">
+          <label><span id="lReq">Monthly search queries</span><strong id="vReq">50,000 / mo</strong></label>
+          <input type="range" id="reqRange" min="10" max="1000" step="10" value="50" oninput="calcRoi()" />
+        </div>
+        <div class="slider-row">
+          <label><span id="lHit">Estimated edge-cache hit rate</span><strong id="vHit">68%</strong></label>
+          <input type="range" id="hitRange" min="30" max="90" step="2" value="68" oninput="calcRoi()" />
+        </div>
+        <div class="roi-grid">
+          <div class="stat"><small id="s1">Recommended Tier</small><strong id="outTier">Growth ($99/mo)</strong></div>
+          <div class="stat"><small id="s2">Origin Queries Saved</small><strong id="outSaved">34,000 / mo</strong></div>
+          <div class="stat"><small id="s3">Effective Cost / 1K</small><strong id="outCpm">$1.98</strong></div>
+          <div class="stat"><small id="s4">Protocols Included</small><strong style="color:var(--accent);font-size:1.05rem;">MCP · UCP · ACP</strong></div>
+        </div>
+        <p class="note" id="note">Also noticed a tiny spacing typo on <code>/contact/</code>: <code>"Prefer to talk live?Book a meeting."</code> — happy to include full EN/ZH polish too!</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let zh = false;
+    function toggleLang() {
+      zh = !zh;
+      document.getElementById('langToggle').textContent = zh ? 'Switch to English (EN)' : '切换简体中文 (zh-CN)';
+      document.getElementById('h1').innerHTML = zh
+        ? '将自然语言购物搜索，实时转化为 <span>边缘缓存的结构化筛选</span>'
+        : 'Turn Natural-Language Shopping Queries Into <span>Cached, Structured Filters</span>';
+      document.getElementById('sub').textContent = zh
+        ? '零侵入接入 Algolia、Typesense、Elasticsearch 或 Shopify：自动解析用户意图与价格约束、边缘缓存高频请求，并通过 MCP / ACP 协议让 AI Agent 直接发现您的商品目录。'
+        : 'Sits in front of Algolia, Typesense, Elasticsearch, or Shopify to extract constraints, edge-cache repeat intent, and expose your catalog to AI agents via MCP / ACP.';
+      document.getElementById('p1').textContent = zh ? '1. 实时意图解析交互演示' : '1. Live Intent Extraction Playground';
+      document.getElementById('p2').textContent = zh ? '2. 边缘缓存节省与套餐估算器' : '2. Edge-Cache Latency & Plan Estimator';
+      document.getElementById('lReq').textContent = zh ? '月均搜索请求量' : 'Monthly search queries';
+      document.getElementById('lHit').textContent = zh ? '预估边缘缓存命中率' : 'Estimated edge-cache hit rate';
+      document.getElementById('s1').textContent = zh ? '推荐套餐' : 'Recommended Tier';
+      document.getElementById('s2').textContent = zh ? '节省源站检索次数' : 'Origin Queries Saved';
+      document.getElementById('s3').textContent = zh ? '每千次请求成本' : 'Effective Cost / 1K';
+      document.getElementById('s4').textContent = zh ? '开箱支持协议' : 'Protocols Included';
+    }
+    function setQ(q) { document.getElementById('qInput').value = q; parseQ(); }
+    function parseQ() {
+      const q = document.getElementById('qInput').value.trim();
+      const priceM = q.match(/under\s*\$?(\d+)/i);
+      const sizeM = q.match(/size\s*(\d+(?:\.\d+)?)/i);
+      const attrs = [];
+      ['waterproof','ergonomic','quiet','wireless','white oak','usb-c'].forEach(k => {
+        if (q.toLowerCase().includes(k)) attrs.push(k);
+      });
+      const inStock = /in stock|fast shipping/i.test(q);
+      const payload = {
+        raw_query: q,
+        extracted_filters: {
+          max_price_usd: priceM ? Number(priceM[1]) : null,
+          size: sizeM ? sizeM[1] : null,
+          attributes: attrs,
+          in_stock_only: inStock
+        },
+        edge_cache: { status: "HIT", latency_ms: 14 },
+        backend_target: "algolia | typesense | shopify",
+        agent_protocol: "MCP / ACP ready"
+      };
+      document.getElementById('jsonOut').textContent = JSON.stringify(payload, null, 2);
+    }
+    function calcRoi() {
+      const k = Number(document.getElementById('reqRange').value);
+      const reqs = k * 1000;
+      const hit = Number(document.getElementById('hitRange').value);
+      document.getElementById('vReq').textContent = `${reqs.toLocaleString()} / mo`;
+      document.getElementById('vHit').textContent = `${hit}%`;
+      let tier = 'Developer ($29/mo)', price = 29;
+      if (k > 250) { tier = 'Scale ($599/mo)'; price = 599; }
+      else if (k > 50) { tier = 'Pro ($249/mo)'; price = 249; }
+      else if (k > 10) { tier = 'Growth ($99/mo)'; price = 99; }
+      document.getElementById('outTier').textContent = tier;
+      document.getElementById('outSaved').textContent = `${Math.round(reqs * hit / 100).toLocaleString()} / mo`;
+      document.getElementById('outCpm').textContent = `$${(price / k).toFixed(2)}`;
+    }
+    parseQ();
+    calcRoi();
+  </script>
+</body>
+</html>

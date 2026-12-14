@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Image to 3D Models — 简体中文版首屏重构与交互预览（Demo by Ziyu）</title>
+  <style>
+    :root {
+      --bg: #080c16; --card: #111827; --border: #23304a;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --accent2: #a78bfa; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+      background: radial-gradient(circle at 80% 0%, #1e1b4b 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.65;
+    }
+    .banner {
+      background: rgba(56,189,248,0.12); border-bottom: 1px solid rgba(56,189,248,0.28);
+      padding: 10px 18px; text-align: center; font-size: 0.85rem; color: #bae6fd;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 0 22px; }
+    nav {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 20px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo { font-weight: 800; font-size: 1.1rem; }
+    .logo span { color: var(--accent); }
+    .lang-pill {
+      display: inline-flex; gap: 6px; background: var(--card); border: 1px solid var(--border);
+      padding: 4px; border-radius: 10px; font-size: 0.82rem;
+    }
+    .lang-pill button {
+      background: transparent; border: none; color: var(--muted); padding: 5px 10px;
+      border-radius: 7px; cursor: pointer; font-weight: 600;
+    }
+    .lang-pill button.active { background: var(--accent); color: #051120; }
+    .hero { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; padding: 54px 0 42px; align-items: center; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    .tag {
+      display: inline-block; font-size: 0.8rem; color: var(--ok);
+      background: rgba(52,211,153,0.1); border: 1px solid rgba(52,211,153,0.3);
+      padding: 4px 12px; border-radius: 999px; margin-bottom: 16px; font-weight: 600;
+    }
+    h1 { font-size: clamp(1.9rem, 4vw, 2.9rem); line-height: 1.18; margin-bottom: 16px; letter-spacing: -0.02em; }
+    h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .lead { color: var(--muted); font-size: 1.02rem; margin-bottom: 24px; }
+    .checks { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 26px; font-size: 0.9rem; color: #cbd5e1; }
+    .checks div::before { content: "✓ "; color: var(--ok); font-weight: 700; }
+    .panel {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 18px; padding: 24px; box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .panel h3 { font-size: 1.05rem; margin-bottom: 14px; }
+    .opt-row { display: flex; justify-content: space-between; align-items: center; padding: 10px 0; border-bottom: 1px solid rgba(255,255,255,0.06); font-size: 0.92rem; }
+    .opt-row select, .opt-row input[type=checkbox] { accent-color: var(--accent); }
+    select {
+      background: var(--bg); color: var(--text); border: 1px solid var(--border);
+      padding: 6px 10px; border-radius: 8px; font-size: 0.88rem;
+    }
+    .cost-box {
+      margin-top: 18px; background: rgba(56,189,248,0.09); border: 1px solid rgba(56,189,248,0.28);
+      border-radius: 12px; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center;
+    }
+    .cost-box strong { font-size: 1.35rem; color: var(--accent); }
+    .btn-cta {
+      width: 100%; margin-top: 16px; padding: 13px; border-radius: 10px; border: none;
+      background: linear-gradient(135deg, var(--accent), var(--accent2)); color: #051120;
+      font-weight: 800; font-size: 0.98rem; cursor: pointer;
+    }
+    .fix-notes {
+      margin: 28px 0 48px; background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 22px;
+    }
+    .fix-notes h2 { font-size: 1.15rem; margin-bottom: 12px; color: var(--ok); }
+    .fix-notes ul { padding-left: 18px; color: var(--muted); font-size: 0.92rem; }
+    .fix-notes li { margin-bottom: 8px; }
+    code { background: #0b1220; padding: 2px 6px; border-radius: 5px; color: #7dd3fc; font-size: 0.84rem; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Live Concept Preview built by Ziyu for <strong>imageto3dmodels.com</strong> — Fixing the occluded CTA toast + adding native Simplified Chinese (<code>zh-CN</code>) localization.
+  </div>
+  <div class="wrap">
+    <nav>
+      <div class="logo">Image2<span>3D</span></div>
+      <div class="lang-pill">
+        <button id="btn-zh" class="active" onclick="setLang('zh')">简体中文 (zh-CN)</button>
+        <button id="btn-en" onclick="setLang('en')">English (Clean)</button>
+      </div>
+    </nav>
+
+    <section class="hero">
+      <div>
+        <div class="tag" id="t-tag">单图极速转游戏级 GLB · 积分永久不过期</div>
+        <h1 id="t-h1">上传一张图，<span>20 秒生成</span><br>可直接进引擎的 3D 模型</h1>
+        <p class="lead" id="t-lead">自动生成 3 万面干净拓扑、完整 UV 展开、2K 贴图与法线贴图，可选一键骨骼绑定与 PBR 材质。无需订阅，按次付费，完美适配 Unity / Unreal / Blender 与电商 3D 展示。</p>
+        <div class="checks">
+          <div id="c1">标准 GLB 导出即用</div>
+          <div id="c2">可选骨骼绑定 (Rigging)</div>
+          <div id="c3">免费在线 GLB 预览与 360° 转盘</div>
+          <div id="c4">积分永不过期，低至 $0.14 / 模型</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 id="p-title">积分消耗与成本实时估算器</h3>
+        <div class="opt-row">
+          <span id="l-mode">生成模式</span>
+          <select id="mode" onchange="calc()">
+            <option value="10">Turbo 极速模式 (~20s · 10 积分)</option>
+            <option value="20">Quality 精细模式 (~50s · 20 积分)</option>
+          </select>
+        </div>
+        <div class="opt-row">
+          <span id="l-rig">自动骨骼绑定 (+5 积分)</span>
+          <input type="checkbox" id="rig" onchange="calc()" />
+        </div>
+        <div class="opt-row">
+          <span id="l-pbr">完整 PBR 材质贴图 (+10 积分)</span>
+          <input type="checkbox" id="pbr" onchange="calc()" />
+        </div>
+        <div class="opt-row">
+          <span id="l-pack">充值套餐参考</span>
+          <select id="pack" onchange="calc()">
+            <option value="400,10">$10 套餐 (400 积分)</option>
+            <option value="1250,25" selected>$25 套餐 (1,250 积分)</option>
+            <option value="3000,50">$50 套餐 (3,000 积分)</option>
+            <option value="7000,100">$100 套餐 (7,000 积分)</option>
+          </select>
+        </div>
+        <div class="cost-box">
+          <div>
+            <div style="font-size:0.8rem;color:var(--muted);" id="l-per">单次生成消耗</div>
+            <strong id="creditsOut">10 Credits</strong>
+          </div>
+          <div style="text-align:right;">
+            <div style="font-size:0.8rem;color:var(--muted);" id="l-cap">当前套餐可生成</div>
+            <strong id="modelsOut" style="color:var(--ok);">125 Models (~$0.20/ea)</strong>
+          </div>
+        </div>
+        <button class="btn-cta" id="btn-cta">立即生成 3D 模型 (10 Credits) — 底部无弹窗遮挡 ✓</button>
+      </div>
+    </section>
+
+    <section class="fix-notes">
+      <h2>3 Concrete Launch-Day Conversion Fixes Included in This Preview</h2>
+      <ul>
+        <li><strong>Fixed CTA Occlusion:</strong> Moved language detection cleanly into the header pill instead of a bottom-right toast covering the primary <code>Generate 3D (10 credits)</code> button on desktop load.</li>
+        <li><strong>Added Native <code>zh-CN</code> Locale Routing:</strong> Currently <code>zh-cn</code> browsers are prompted to switch to <code>zh-Hant</code> (Traditional Chinese). Adding natural Simplified Chinese unlocks mainland indie game studios &amp; cross-border e-commerce sellers.</li>
+        <li><strong>De-Stuffed Natural Copy:</strong> Replaced repetitive SEO keyword phrases with clear outcome-focused copy (mesh count, UV/2K textures, pay-as-you-go cost transparency).</li>
+      </ul>
+    </section>
+  </div>
+
+  <script>
+    let curLang = 'zh';
+    const copy = {
+      zh: {
+        tag: '单图极速转游戏级 GLB · 积分永久不过期',
+        h1: '上传一张图，<span>20 秒生成</span><br>可直接进引擎的 3D 模型',
+        lead: '自动生成 3 万面干净拓扑、完整 UV 展开、2K 贴图与法线贴图，可选一键骨骼绑定与 PBR 材质。无需订阅，按次付费，完美适配 Unity / Unreal / Blender 与电商 3D 展示。',
+        c1: '标准 GLB 导出即用', c2: '可选骨骼绑定 (Rigging)', c3: '免费在线 GLB 预览与 360° 转盘', c4: '积分永不过期，低至 $0.14 / 模型',
+        ptitle: '积分消耗与成本实时估算器', lmode: '生成模式', lrig: '自动骨骼绑定 (+5 积分)', lpbr: '完整 PBR 材质贴图 (+10 积分)',
+        lpack: '充值套餐参考', lper: '单次生成消耗', lcap: '当前套餐可生成'
+      },
+      en: {
+        tag: 'Single Image to Game-Ready GLB · Non-Expiring Credits',
+        h1: 'Turn One Image Into a <span>Game-Ready 3D GLB</span> in 20s',
+        lead: 'Clean 30k-triangle mesh, automatic UVs, 2K textures, and normal maps—with optional rigging & PBR maps. Pay-as-you-go credits that never expire, built for Unity, Unreal, Blender, and e-commerce.',
+        c1: 'Engine-ready GLB export', c2: 'Optional auto-rigging', c3: 'Free GLB Viewer & 360° Turntable', c4: 'From $0.14/model · No subscription',
+        ptitle: 'Interactive Credit & Cost Estimator', lmode: 'Generation Mode', lrig: 'Auto Rigging (+5 credits)', lpbr: 'Full PBR Maps (+10 credits)',
+        lpack: 'Credit Pack', lper: 'Cost Per Model', lcap: 'Models Included'
+      }
+    };
+    function setLang(l) {
+      curLang = l;
+      document.getElementById('btn-zh').classList.toggle('active', l === 'zh');
+      document.getElementById('btn-en').classList.toggle('active', l === 'en');
+      const d = copy[l];
+      document.getElementById('t-tag').textContent = d.tag;
+      document.getElementById('t-h1').innerHTML = d.h1;
+      document.getElementById('t-lead').textContent = d.lead;
+      ['c1','c2','c3','c4'].forEach(k => document.getElementById(k).textContent = d[k]);
+      document.getElementById('p-title').textContent = d.ptitle;
+      document.getElementById('l-mode').textContent = d.lmode;
+      document.getElementById('l-rig').textContent = d.lrig;
+      document.getElementById('l-pbr').textContent = d.lpbr;
+      document.getElementById('l-pack').textContent = d.lpack;
+      document.getElementById('l-per').textContent = d.lper;
+      document.getElementById('l-cap').textContent = d.lcap;
+      calc();
+    }
+    function calc() {
+      const base = parseInt(document.getElementById('mode').value, 10);
+      const rig = document.getElementById('rig').checked ? 5 : 0;
+      const pbr = document.getElementById('pbr').checked ? 10 : 0;
+      const total = base + rig + pbr;
+      const [packCredits, packUsd] = document.getElementById('pack').value.split(',').map(Number);
+      const count = Math.floor(packCredits / total);
+      const unitUsd = (packUsd / Math.max(count, 1)).toFixed(2);
+      document.getElementById('creditsOut').textContent = `${total} Credits`;
+      document.getElementById('modelsOut').textContent = curLang === 'zh'
+        ? `约 ${count} 个模型 (≈$${unitUsd}/个)`
+        : `${count} Models (~$${unitUsd}/ea)`;
+      document.getElementById('btn-cta').textContent = curLang === 'zh'
+        ? `立即生成 3D 模型 (${total} Credits) — 底部无弹窗遮挡 ✓`
+        : `Generate 3D Model (${total} Credits) — Zero Toast Occlusion ✓`;
+    }
+    calc();
+  </script>
+</body>
+</html>
