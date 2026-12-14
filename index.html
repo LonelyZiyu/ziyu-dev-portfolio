@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Ziyu — Fast-Turnaround Python Automation, Web & AI Workflow Developer</title>
+  <style>
+    :root {
+      --bg: #0b0f19;
+      --surface: #131a2a;
+      --surface-2: #1b2438;
+      --border: #26324d;
+      --text: #eef2ff;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --accent-2: #818cf8;
+      --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top right, #172554 0%, var(--bg) 45%);
+      color: var(--text);
+      line-height: 1.6;
+    }
+    .container { max-width: 1020px; margin: 0 auto; padding: 0 24px; }
+    header {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 24px 0; border-bottom: 1px solid rgba(255,255,255,0.06);
+    }
+    .logo { font-weight: 700; font-size: 1.05rem; letter-spacing: -0.02em; }
+    .logo span { color: var(--accent); }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px;
+      font-size: 0.82rem; color: var(--ok); background: rgba(52,211,153,0.1);
+      border: 1px solid rgba(52,211,153,0.28); padding: 6px 12px; border-radius: 999px;
+    }
+    .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); }
+    .hero { padding: 64px 0 48px; }
+    .hero h1 {
+      font-size: clamp(2rem, 4.5vw, 3.2rem); line-height: 1.15;
+      letter-spacing: -0.03em; max-width: 780px; margin-bottom: 18px;
+    }
+    .hero h1 span {
+      background: linear-gradient(90deg, var(--accent), var(--accent-2));
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+    }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 660px; margin-bottom: 28px; }
+    .cta-row { display: flex; flex-wrap: wrap; gap: 12px; }
+    .btn {
+      display: inline-block; padding: 12px 20px; border-radius: 10px;
+      font-weight: 600; font-size: 0.95rem; text-decoration: none; cursor: pointer; border: none;
+    }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-2)); color: #06101f; }
+    .btn-ghost { background: var(--surface); color: var(--text); border: 1px solid var(--border); }
+    .section { padding: 40px 0; }
+    .section h2 { font-size: 1.45rem; margin-bottom: 8px; letter-spacing: -0.02em; }
+    .section-sub { color: var(--muted); margin-bottom: 24px; font-size: 0.96rem; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 18px; }
+    .card {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 14px; padding: 22px; transition: transform 0.15s ease, border-color 0.15s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: var(--accent); }
+    .tag-row { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 14px; }
+    .tag {
+      font-size: 0.75rem; color: var(--accent); background: rgba(56,189,248,0.1);
+      padding: 3px 9px; border-radius: 6px;
+    }
+    .card h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 0.92rem; }
+    .price { margin-top: 12px; font-size: 0.88rem; color: var(--ok); font-weight: 600; }
+    .demo-box {
+      background: var(--surface); border: 1px solid var(--border);
+      border-radius: 16px; padding: 24px;
+    }
+    .demo-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-top: 14px; }
+    @media (max-width: 720px) { .demo-grid { grid-template-columns: 1fr; } }
+    textarea {
+      width: 100%; min-height: 155px; background: var(--bg); color: var(--text);
+      border: 1px solid var(--border); border-radius: 10px; padding: 12px;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.85rem;
+    }
+    .demo-actions { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 12px; align-items: center; }
+    .stats { font-size: 0.85rem; color: var(--ok); }
+    footer {
+      border-top: 1px solid rgba(255,255,255,0.06);
+      padding: 32px 0 48px; margin-top: 32px; color: var(--muted); font-size: 0.9rem;
+      display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px;
+    }
+    footer a { color: var(--accent); text-decoration: none; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="logo">Ziyu<span>.dev</span></div>
+      <div class="badge"><span class="dot"></span> Available for Same-Day Urgent Tasks</div>
+    </header>
+
+    <section class="hero">
+      <h1>Fast, Reliable <span>Python Automation, Web Fixes & AI Workflows</span> Delivered in Hours.</h1>
+      <p>CS developer specializing in turning messy manual work into clean scripts, responsive landing pages, and automated pipelines. Demo-first approach: verify a working sample before final handoff.</p>
+      <div class="cta-row">
+        <a class="btn btn-primary" href="#live-demo">Try Live Data Cleaner Demo</a>
+        <a class="btn btn-ghost" href="https://github.com/LonelyZiyu" target="_blank" rel="noopener">GitHub Profile</a>
+      </div>
+    </section>
+
+    <section class="section">
+      <h2>Core Urgent Services (24h Turnaround)</h2>
+      <p class="section-sub">Scoped, transparent, and delivered with clean documentation so you can run it anytime.</p>
+      <div class="grid">
+        <div class="card">
+          <h3>Python Scripts & Data Cleaning</h3>
+          <p>Parse PDFs/invoices, deduplicate & merge messy CSV/Excel files, normalize schemas, and build one-click batch converters.</p>
+          <div class="price">Typical turnaround: 2–6 hours · From $20</div>
+          <div class="tag-row"><span class="tag">Python</span><span class="tag">Pandas</span><span class="tag">CSV/Excel/PDF</span></div>
+        </div>
+        <div class="card">
+          <h3>Landing Pages & Frontend Bug Fixes</h3>
+          <p>Responsive HTML/CSS/Tailwind/React pages, layout & mobile bug fixes, dark mode, speed optimization, and clean static deployment.</p>
+          <div class="price">Typical turnaround: 4–12 hours · From $30</div>
+          <div class="tag-row"><span class="tag">React</span><span class="tag">Tailwind</span><span class="tag">HTML/CSS/JS</span></div>
+        </div>
+        <div class="card">
+          <h3>AI Agents, Bots & API Automation</h3>
+          <p>Custom LLM workflows, n8n/Zapier integrations, Telegram/Discord alert bots, and webhook glue code connecting your tools.</p>
+          <div class="price">Typical turnaround: 4–24 hours · From $35</div>
+          <div class="tag-row"><span class="tag">OpenAI/Gemini API</span><span class="tag">n8n</span><span class="tag">Webhooks</span></div>
+        </div>
+        <div class="card">
+          <h3>EN ↔ ZH Technical Localization</h3>
+          <p>Native-quality UI copy, SaaS landing pages, READMEs, and China-market competitor research with clean bilingual takeaways.</p>
+          <div class="price">Typical turnaround: Same day · From $20</div>
+          <div class="tag-row"><span class="tag">Bilingual EN/ZH</span><span class="tag">Product Copy</span><span class="tag">Research</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="live-demo">
+      <h2>Interactive Mini-Demo: Instant Messy CSV → Clean JSON/CSV</h2>
+      <p class="section-sub">A lightweight client-side preview of how I normalize messy exports (trims whitespace, deduplicates rows, standardizes emails & empty fields).</p>
+      <div class="demo-box">
+        <div class="demo-grid">
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);">Messy Input CSV</label>
+            <textarea id="csvInput">Name, Email , Amount , Status
+  Alice Chen , ALICE@Example.com , $49.00 ,  paid
+Bob Smith, bob@example.com,  $120.50 , pending
+Alice Chen, alice@example.com, $49.00, paid
+  , ghost@example.com , $0 ,
+Carol Wu , carol@company.io , $85 , PAID</textarea>
+          </div>
+          <div>
+            <label style="font-size:0.82rem;color:var(--muted);">Cleaned Output (JSON)</label>
+            <textarea id="jsonOutput" readonly></textarea>
+          </div>
+        </div>
+        <div class="demo-actions">
+          <button class="btn btn-primary" onclick="cleanCsv()">Run Cleaner</button>
+          <span class="stats" id="demoStats"></span>
+        </div>
+      </div>
+    </section>
+
+    <footer>
+      <div>Built by Ziyu · Clean code, fast turnaround, zero fluff.</div>
+      <div><a href="https://github.com/LonelyZiyu" target="_blank" rel="noopener">github.com/LonelyZiyu</a></div>
+    </footer>
+  </div>
+
+  <script>
+    function cleanCsv() {
+      const raw = document.getElementById('csvInput').value.trim();
+      const lines = raw.split(/\r?\n/).filter(Boolean);
+      if (lines.length < 2) return;
+      const headers = lines[0].split(',').map(h => h.trim().toLowerCase());
+      const seen = new Set();
+      const cleaned = [];
+      let skipped = 0;
+
+      for (let i = 1; i < lines.length; i++) {
+        const cols = lines[i].split(',').map(c => c.trim());
+        const row = {};
+        headers.forEach((h, idx) => {
+          let val = cols[idx] || '';
+          if (h.includes('email')) val = val.toLowerCase();
+          if (h.includes('status')) val = val.toLowerCase();
+          if (h.includes('amount')) val = parseFloat(val.replace(/[^0-9.-]/g, '')) || 0;
+          row[h] = val;
+        });
+        if (!row.name && !row.email) { skipped++; continue; }
+        if (!row.name) { skipped++; continue; }
+        const key = JSON.stringify(row);
+        if (seen.has(key)) { skipped++; continue; }
+        seen.add(key);
+        cleaned.push(row);
+      }
+
+      document.getElementById('jsonOutput').value = JSON.stringify(cleaned, null, 2);
+      document.getElementById('demoStats').textContent =
+        `Processed ${lines.length - 1} rows -> ${cleaned.length} clean records (${skipped} duplicate/invalid removed)`;
+    }
+    cleanCsv();
+  </script>
+</body>
+</html>
