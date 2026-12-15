@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AXM / AgentXM — Public Read-Only Skill Registry Preview &amp; zh-CN Concept (by Ziyu)</title>
+  <style>
+    :root {
+      --bg: #070b14; --panel: #111827; --border: #24334d;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --accent2: #818cf8; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.6;
+    }
+    .banner {
+      background: rgba(56,189,248,0.12); border-bottom: 1px solid rgba(56,189,248,0.28);
+      padding: 10px 18px; text-align: center; font-size: 0.85rem; color: #bae6fd;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 26px 22px 54px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: var(--accent); }
+    .lang-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.7rem); line-height: 1.15; margin-bottom: 12px; }
+    h1 span { color: var(--accent); }
+    .sub { color: var(--muted); max-width: 740px; margin-bottom: 24px; }
+    .search-bar {
+      width: 100%; background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 12px 15px; border-radius: 12px; font-size: 0.94rem; margin-bottom: 18px;
+    }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 14px; margin-bottom: 28px; }
+    .pkg { background: var(--panel); border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+    .pkg-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 6px; }
+    .pkg-top span { font-size: 0.74rem; color: var(--ok); background: rgba(52,211,153,0.12); padding: 2px 8px; border-radius: 999px; }
+    .pkg p { font-size: 0.85rem; color: var(--muted); margin-bottom: 10px; }
+    .cmd {
+      background: #060a12; border: 1px solid #1e293b; border-radius: 8px; padding: 8px 10px;
+      font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #7dd3fc;
+    }
+    .calc { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .calc h2 { font-size: 1.05rem; margin-bottom: 14px; }
+    .calc-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; align-items: center; }
+    @media (max-width: 720px) { .calc-grid { grid-template-columns: 1fr; } }
+    .tier-out { background: #0b1220; border: 1px solid var(--accent); border-radius: 12px; padding: 16px; }
+    .tier-out strong { font-size: 1.45rem; color: var(--ok); display: block; margin: 4px 0; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Public Zero-Login-Wall Skill Registry Browser + Interactive Team Tier Calculator built by Ziyu for <strong>axm.sh / agentxm.ai</strong> (EN / <code>zh-CN</code>).
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">AXM / Agent<span>XM</span> · Open Registry Preview</div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">切换简体中文 (zh-CN)</button>
+    </header>
+
+    <h1 id="h1">Browse Verified <span>Agent Skills &amp; Extensions</span> Before Signing In</h1>
+    <p class="sub" id="sub">Instead of redirecting Registry &amp; Marketplace visitors straight to <code>/login</code>, let developers search packs, inspect one-line <code>axm add</code> commands, and estimate Starter ($15/seat) vs. Team ($99/mo) tiers right on the page.</p>
+
+    <input class="search-bar" id="q" placeholder="Filter skills (e.g. mcp, postgres, security, frontend, claude)..." oninput="renderPkgs()" />
+    <div class="grid" id="pkgGrid"></div>
+
+    <div class="calc">
+      <h2 id="cTitle">Interactive AgentXM Registry Tier Estimator (Community vs. Starter vs. Team)</h2>
+      <div class="calc-grid">
+        <div>
+          <label style="display:flex;justify-content:space-between;font-size:0.9rem;color:var(--muted);margin-bottom:8px;">
+            <span id="lSeats">Engineering team seats</span><strong id="vSeats" style="color:var(--text);">8 members</strong>
+          </label>
+          <input type="range" id="seats" min="1" max="25" value="8" style="width:100%;" oninput="calcTier()" />
+        </div>
+        <div class="tier-out">
+          <small style="color:var(--muted);" id="lRec">Recommended Plan</small>
+          <strong id="outPlan">Team — $99/mo (annual)</strong>
+          <div style="font-size:0.82rem;color:var(--muted);" id="outMeta">Up to 25 members · 500 GB private registry · Beats Starter ($15/seat) starting at 7+ seats!</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let zh = false;
+    const pkgs = [
+      { name: "@axm/mcp-postgres", tag: "MCP · Verified", desc: "Safe read-only SQL inspection & migration planning skill for Claude Code & Cursor.", cmd: "axm add @axm/mcp-postgres" },
+      { name: "@axm/security-audit", tag: "Security · Verified", desc: "Automated pre-PR secret scanning, RLS verification, and dependency checks.", cmd: "axm add @axm/security-audit" },
+      { name: "@axm/frontend-design", tag: "UI · Verified", desc: "Responsive component tokens, accessibility checks, and Lighthouse guardrails.", cmd: "axm add @axm/frontend-design" }
+    ];
+    function renderPkgs() {
+      const q = document.getElementById('q').value.trim().toLowerCase();
+      const filtered = pkgs.filter(p => !q || (p.name + p.tag + p.desc).toLowerCase().includes(q));
+      document.getElementById('pkgGrid').innerHTML = filtered.map(p =>
+        `<div class="pkg"><div class="pkg-top"><strong>${p.name}</strong><span>${p.tag}</span></div><p>${p.desc}</p><div class="cmd">$ ${p.cmd}</div></div>`
+      ).join('');
+    }
+    function calcTier() {
+      const s = Number(document.getElementById('seats').value);
+      document.getElementById('vSeats').textContent = zh ? `${s} 人团队` : `${s} members`;
+      if (s === 1) {
+        document.getElementById('outPlan').textContent = zh ? 'Community 社区版 — $0/月' : 'Community — $0/mo';
+        document.getElementById('outMeta').textContent = zh ? '个人开源免费使用 axm CLI 与公开技能包。' : 'Free for solo developers using the open axm CLI & public packs.';
+      } else if (s <= 5) {
+        document.getElementById('outPlan').textContent = zh ? `Starter — $${s*15}/月 ($15/席)` : `Starter — $${s*15}/mo ($15/seat)`;
+        document.getElementById('outMeta').textContent = zh ? '最多 5 名成员 · 100 GB 私有技能仓库 · 团队同步分发。' : 'Up to 5 members · 100 GB private registry · Shared team sync.';
+      } else {
+        document.getElementById('outPlan').textContent = zh ? 'Team 团队版 — $99/月（年付）' : 'Team — $99/mo (annual)';
+        document.getElementById('outMeta').textContent = zh ? `最多 25 名成员 · 500 GB 私有仓库 · 折合每席仅 $${(99/s).toFixed(2)}/月！` : `Up to 25 members · 500 GB private registry · Only $${(99/s).toFixed(2)}/seat at ${s} members!`;
+      }
+    }
+    function toggleLang() {
+      zh = !zh;
+      document.getElementById('langBtn').textContent = zh ? 'Switch to English (EN)' : '切换简体中文 (zh-CN)';
+      document.getElementById('h1').innerHTML = zh
+        ? '无需先撞登录墙，直接预览 <span>AI Agent 技能与扩展仓库</span>'
+        : 'Browse Verified <span>Agent Skills &amp; Extensions</span> Before Signing In';
+      document.getElementById('sub').innerHTML = zh
+        ? '解决 <code>Registry</code> / <code>Marketplace</code> 点击即跳 <code>/login</code> 的流失痛点：让开发者直接搜索技能包、复制 <code>axm add</code> 命令并实时估算 Starter / Team 套餐。'
+        : 'Instead of redirecting Registry & Marketplace visitors straight to <code>/login</code>, let developers search packs, inspect one-line <code>axm add</code> commands, and estimate Starter ($15/seat) vs. Team ($99/mo) tiers right on the page.';
+      document.getElementById('cTitle').textContent = zh ? 'AgentXM 私有仓库团队套餐实时估算器' : 'Interactive AgentXM Registry Tier Estimator (Community vs. Starter vs. Team)';
+      document.getElementById('lSeats').textContent = zh ? '研发团队人数' : 'Engineering team seats';
+      document.getElementById('lRec').textContent = zh ? '推荐套餐' : 'Recommended Plan';
+      calcTier();
+    }
+    renderPkgs();
+    calcTier();
+  </script>
+</body>
+</html>
