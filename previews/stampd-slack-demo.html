@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Stampd — Above-the-Fold Zero-Void Hero &amp; Interactive Slack /approve Demo (by Ziyu)</title>
+  <style>
+    :root {
+      --bg: #080c15; --panel: #111827; --border: #24334d;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --ok: #34d399; --danger: #f87171;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: radial-gradient(circle at 20% 0%, #172554 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.6;
+    }
+    .banner {
+      background: rgba(56,189,248,0.12); border-bottom: 1px solid rgba(56,189,248,0.28);
+      padding: 10px 18px; text-align: center; font-size: 0.85rem; color: #bae6fd;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 24px 22px 54px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: var(--ok); }
+    .lang-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    .hero { display: grid; grid-template-columns: 1fr 1.05fr; gap: 24px; align-items: center; }
+    @media (max-width: 820px) { .hero { grid-template-columns: 1fr; } }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.75rem); line-height: 1.14; margin-bottom: 14px; }
+    h1 span { color: var(--ok); }
+    .sub { color: var(--muted); margin-bottom: 20px; }
+    .meta { display: flex; gap: 14px; flex-wrap: wrap; font-size: 0.86rem; color: #cbd5e1; }
+    .meta span { background: var(--panel); border: 1px solid var(--border); padding: 6px 12px; border-radius: 8px; }
+    .slack {
+      background: #1a1d21; border: 1px solid #31363f; border-radius: 16px; padding: 20px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.45);
+    }
+    .slack-top { font-size: 0.82rem; color: #94a3b8; margin-bottom: 12px; display: flex; justify-content: space-between; }
+    .msg {
+      background: #222529; border-left: 4px solid var(--accent); border-radius: 8px;
+      padding: 14px 16px; margin-bottom: 12px; font-size: 0.88rem;
+    }
+    .msg b { color: #f8fafc; }
+    .btn-row { display: flex; gap: 10px; margin-top: 12px; }
+    .btn-ok { background: #007a5a; color: #fff; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+    .btn-no { background: #e01e5a; color: #fff; border: none; padding: 8px 16px; border-radius: 7px; font-weight: 700; cursor: pointer; }
+    .btn-reset { background: transparent; color: #94a3b8; border: 1px solid #334155; padding: 8px 12px; border-radius: 7px; cursor: pointer; font-size: 0.8rem; }
+    .audit {
+      font-family: ui-monospace, Menlo, monospace; font-size: 0.78rem; color: #a7f3d0;
+      background: #0d131a; border: 1px solid #1f3b32; border-radius: 8px; padding: 11px 13px;
+    }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Fast, Zero-Blank-Void Hero + Interactive Slack <code>/approve</code> Sandbox built by Ziyu for <strong>stampdhq.com</strong> (EN / <code>zh-CN</code>).
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">Stampd<span>HQ</span> · Instant Above-the-Fold Concept</div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">切换简体中文 (zh-CN)</button>
+    </header>
+
+    <section class="hero">
+      <div>
+        <h1 id="h1">One-Click <span>Approvals Inside Slack</span> With Full Audit Logs</h1>
+        <p class="sub" id="sub">Type <code>/approve</code> in any Slack channel to trigger single or multi-step Approve/Reject workflows—zero email chains, zero spreadsheet chasing. Free forever (10/mo) or $19/mo per workspace.</p>
+        <div class="meta">
+          <span id="m1">✓ Zero blank top void · &lt;0.3s paint</span>
+          <span id="m2">✓ Free forever (10 reqs/mo)</span>
+          <span id="m3">✓ Pro: $19/workspace/mo</span>
+        </div>
+      </div>
+
+      <div class="slack">
+        <div class="slack-top"><span>#ops-approvals · <b>/approve</b></span><span>Stampd Bot · APP</span></div>
+        <div class="msg">
+          <div id="reqTitle"><b>Production Deploy Approval · Step 1 of 2</b></div>
+          <div style="color:#cbd5e1;margin-top:6px;" id="reqBody">Requester: @alex · Amount/Scope: Release v2.4.1 + $420 AWS quota bump</div>
+          <div class="btn-row">
+            <button class="btn-ok" onclick="act('approve')" id="bOk">Approve ✓</button>
+            <button class="btn-no" onclick="act('reject')" id="bNo">Reject ✕</button>
+            <button class="btn-reset" onclick="act('reset')">Reset</button>
+          </div>
+        </div>
+        <div class="audit" id="auditLog">[WAIT] Pending Step 1 approval from @eng-lead...</div>
+      </div>
+    </section>
+  </div>
+
+  <script>
+    let zh = false, step = 1;
+    function act(type) {
+      const log = document.getElementById('auditLog');
+      if (type === 'reset') {
+        step = 1;
+        document.getElementById('reqTitle').innerHTML = zh ? '<b>生产发布审批 · 第 1 / 2 步</b>' : '<b>Production Deploy Approval · Step 1 of 2</b>';
+        log.textContent = zh ? '[等待] 等待技术负责人 @eng-lead 审批...' : '[WAIT] Pending Step 1 approval from @eng-lead...';
+        return;
+      }
+      if (type === 'reject') {
+        log.textContent = zh ? '[已驳回] @eng-lead 已点击 Reject · 审计日志已归档并通知发起人 @alex。' : '[REJECTED] Rejected by @eng-lead · Audit trail logged & @alex notified.';
+        return;
+      }
+      if (step === 1) {
+        step = 2;
+        document.getElementById('reqTitle').innerHTML = zh ? '<b>生产发布审批 · 第 2 / 2 步（财务复核）</b>' : '<b>Production Deploy Approval · Step 2 of 2 (Finance)</b>';
+        log.textContent = zh ? '[通过 1/2] @eng-lead 已批准 · 自动路由至第 2 步审批人 @finance-ops...' : '[APPROVED 1/2] @eng-lead approved · Auto-routed to Step 2 approver @finance-ops...';
+      } else {
+        log.textContent = zh ? '[全部通过 ✓] 第 2/2 步完成 · 完整审计记录已写入 Pro Audit Log！' : '[COMPLETED ✓] Step 2/2 approved · Immutable record saved to Pro Audit Log!';
+      }
+    }
+    function toggleLang() {
+      zh = !zh;
+      document.getElementById('langBtn').textContent = zh ? 'Switch to English (EN)' : '切换简体中文 (zh-CN)';
+      document.getElementById('h1').innerHTML = zh
+        ? '在 Slack 里 <span>一键发起多级审批</span>，自带完整审计日志'
+        : 'One-Click <span>Approvals Inside Slack</span> With Full Audit Logs';
+      document.getElementById('sub').innerHTML = zh
+        ? '在任意频道输入 <code>/approve</code> 即可发出带 Approve / Reject 按钮的多级审批流，彻底告别邮件来回扯皮。永久免费版（10 次/月）或 Pro $19/工作区/月。'
+        : 'Type <code>/approve</code> in any Slack channel to trigger single or multi-step Approve/Reject workflows—zero email chains, zero spreadsheet chasing. Free forever (10/mo) or $19/mo per workspace.';
+      document.getElementById('m1').textContent = zh ? '✓ 修复首屏顶部大片空白 · 秒开加载' : '✓ Zero blank top void · <0.3s paint';
+      document.getElementById('m2').textContent = zh ? '✓ 永久免费 (10次/月)' : '✓ Free forever (10 reqs/mo)';
+      document.getElementById('m3').textContent = zh ? '✓ Pro：$19/工作区/月' : '✓ Pro: $19/workspace/mo';
+      act('reset');
+    }
+  </script>
+</body>
+</html>

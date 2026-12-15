@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Musetta.ai — Interactive MCP Config Builder &amp; zh-CN Preview (by Ziyu)</title>
+  <style>
+    :root {
+      --bg: #080b14; --panel: #111827; --border: #25334e;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #38bdf8; --accent2: #a78bfa; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: radial-gradient(circle at 80% 0%, #1e1b4b 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.6;
+    }
+    .banner {
+      background: rgba(56,189,248,0.12); border-bottom: 1px solid rgba(56,189,248,0.28);
+      padding: 10px 18px; text-align: center; font-size: 0.85rem; color: #bae6fd;
+    }
+    .wrap { max-width: 1060px; margin: 0 auto; padding: 26px 22px 54px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 28px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: var(--accent2); }
+    .lang-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    h1 { font-size: clamp(1.85rem, 4vw, 2.7rem); line-height: 1.16; margin-bottom: 12px; }
+    h1 span { background: linear-gradient(90deg, var(--accent), var(--accent2)); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+    .sub { color: var(--muted); max-width: 740px; margin-bottom: 26px; }
+    .grid { display: grid; grid-template-columns: 1.08fr 0.92fr; gap: 20px; }
+    @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 12px; }
+    .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+    .tab {
+      background: #0b1220; border: 1px solid var(--border); color: #cbd5e1;
+      padding: 6px 12px; border-radius: 8px; cursor: pointer; font-size: 0.82rem; font-weight: 600;
+    }
+    .tab.active { border-color: var(--accent); color: var(--accent); }
+    pre {
+      background: #060a12; border: 1px solid #1e293b; border-radius: 10px;
+      padding: 14px; font-family: ui-monospace, Menlo, monospace; font-size: 0.8rem;
+      color: #a5f3fc; overflow-x: auto; min-height: 195px;
+    }
+    .btn {
+      margin-top: 12px; background: linear-gradient(135deg, var(--accent), var(--accent2));
+      color: #051020; border: none; padding: 9px 15px; border-radius: 9px; font-weight: 700; cursor: pointer; font-size: 0.85rem;
+    }
+    .slider-row { margin-bottom: 16px; }
+    .slider-row label { display: flex; justify-content: space-between; font-size: 0.88rem; color: var(--muted); margin-bottom: 6px; }
+    .slider-row strong { color: var(--text); }
+    input[type=range] { width: 100%; }
+    .mode-row { display: flex; gap: 10px; margin-bottom: 16px; }
+    .mode-btn {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1px solid var(--border);
+      background: #0b1220; color: #cbd5e1; cursor: pointer; font-weight: 600; font-size: 0.84rem;
+    }
+    .mode-btn.active { border-color: var(--ok); color: var(--ok); background: rgba(52,211,153,0.1); }
+    .stat-box {
+      background: #0b1220; border: 1px solid var(--border); border-radius: 12px; padding: 16px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 12px;
+    }
+    .stat-box small { color: var(--muted); display: block; font-size: 0.78rem; }
+    .stat-box strong { font-size: 1.35rem; color: var(--ok); }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Live Interactive Concept built by Ziyu for <strong>musetta.ai/mcp</strong> — One-Click MCP Config Generator + Local/Cloud GPU Estimator + Native <code>zh-CN</code> Localization.
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">Musetta<span>.ai</span> · MCP &amp; zh-CN Concept</div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">Switch to English (EN)</button>
+    </header>
+
+    <h1 id="h1">让 Claude / Cursor 通过 MCP，<span>一键搭建并修复 ComfyUI 工作流</span></h1>
+    <p class="sub" id="sub">支持 <code>check_setup</code>、<code>fix_workflow</code>、<code>edit_graph</code>、<code>run_workflow</code> 全套工具；自备本地显卡 0 积分消耗，云端按小时租卡即开即用，7 天免费试用无需绑卡。</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2 id="p1">1. 一键生成 MCP 配置 JSON（替代纯静态图标）</h2>
+        <div class="tabs">
+          <button class="tab active" onclick="setClient('claude_desktop', this)">Claude Desktop</button>
+          <button class="tab" onclick="setClient('claude_code', this)">Claude Code CLI</button>
+          <button class="tab" onclick="setClient('cursor', this)">Cursor IDE</button>
+        </div>
+        <pre id="cfgOut"></pre>
+        <button class="btn" id="copyBtn" onclick="copyCfg()">复制配置 / Copy Config</button>
+      </div>
+
+      <div class="card">
+        <h2 id="p2">2. 本地显卡 (0 积分) vs 云端 GPU 600 积分估算器</h2>
+        <div class="mode-row">
+          <button class="mode-btn active" id="mLocal" onclick="setMode('local')">本地显卡运行 (0 积分/次)</button>
+          <button class="mode-btn" id="mCloud" onclick="setMode('cloud')">云端租卡 + AI 调试</button>
+        </div>
+        <div class="slider-row">
+          <label><span id="lRuns">每月新建/修复工作流次数</span><strong id="vRuns">80 次/月</strong></label>
+          <input type="range" id="runs" min="10" max="300" step="10" value="80" oninput="calc()" />
+        </div>
+        <div class="stat-box">
+          <div><small id="s1">月度预计消耗积分</small><strong id="outCredits">240 / 600</strong></div>
+          <div><small id="s2">推荐方案</small><strong id="outPlan" style="color:var(--accent);font-size:1.1rem;">$19/mo (含 600 积分)</strong></div>
+        </div>
+        <p style="margin-top:14px;font-size:0.84rem;color:var(--muted);" id="p2n">年付立省 2 个月 · 额外积分包永久不过期 · 本地 ComfyUI 跑图 0 积分消耗。</p>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    let zh = true, client = 'claude_desktop', gpuMode = 'local';
+    const configs = {
+      claude_desktop: `// ~/Library/Application Support/Claude/claude_desktop_config.json\n{\n  "mcpServers": {\n    "musetta-comfyui": {\n      "url": "https://musetta.ai/mcp",\n      "headers": { "Authorization": "Bearer YOUR_MUSETTA_API_KEY" }\n    }\n  }\n}`,
+      claude_code: `# One-line install for Claude Code CLI\nclaude mcp add --transport http musetta-comfyui https://musetta.ai/mcp \\\n  --header "Authorization: Bearer YOUR_MUSETTA_API_KEY"`,
+      cursor: `// .cursor/mcp.json\n{\n  "mcpServers": {\n    "musetta-comfyui": {\n      "url": "https://musetta.ai/mcp",\n      "headers": { "Authorization": "Bearer YOUR_MUSETTA_API_KEY" }\n    }\n  }\n}`
+    };
+    function setClient(c, el) {
+      client = c;
+      document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+      if (el) el.classList.add('active');
+      document.getElementById('cfgOut').textContent = configs[c];
+    }
+    function copyCfg() {
+      navigator.clipboard && navigator.clipboard.writeText(configs[client]);
+      document.getElementById('copyBtn').textContent = zh ? '✓ 已复制！' : '✓ Copied!';
+      setTimeout(() => document.getElementById('copyBtn').textContent = zh ? '复制配置 / Copy Config' : 'Copy Config', 1400);
+    }
+    function setMode(m) {
+      gpuMode = m;
+      document.getElementById('mLocal').classList.toggle('active', m === 'local');
+      document.getElementById('mCloud').classList.toggle('active', m === 'cloud');
+      calc();
+    }
+    function calc() {
+      const r = Number(document.getElementById('runs').value);
+      document.getElementById('vRuns').textContent = zh ? `${r} 次/月` : `${r} runs/mo`;
+      const perRun = gpuMode === 'local' ? 3 : 7;
+      const used = r * perRun;
+      document.getElementById('outCredits').textContent = `${used} / 600`;
+      document.getElementById('outPlan').textContent = used <= 600
+        ? (zh ? '$19/月（600 积分够用）' : '$19/mo (covered by 600)')
+        : (zh ? '$19/月 + 永不过期加油包' : '$19/mo + Non-expiring pack');
+    }
+    function toggleLang() {
+      zh = !zh;
+      document.getElementById('langBtn').textContent = zh ? 'Switch to English (EN)' : '切换简体中文 (zh-CN)';
+      document.getElementById('h1').innerHTML = zh
+        ? '让 Claude / Cursor 通过 MCP，<span>一键搭建并修复 ComfyUI 工作流</span>'
+        : 'Let Claude &amp; Cursor <span>Build &amp; Fix ComfyUI Workflows</span> Over MCP';
+      document.getElementById('sub').innerHTML = zh
+        ? '支持 <code>check_setup</code>、<code>fix_workflow</code>、<code>edit_graph</code>、<code>run_workflow</code> 全套工具；自备本地显卡 0 积分消耗，7 天免费试用无需绑卡。'
+        : 'Full MCP toolset (<code>check_setup</code>, <code>fix_workflow</code>, <code>edit_graph</code>, <code>run_workflow</code>). 0 credits on your own GPU · 7-day free trial, no card required.';
+      document.getElementById('p1').textContent = zh ? '1. 一键生成 MCP 配置 JSON（替代纯静态图标）' : '1. One-Click MCP Config Builder';
+      document.getElementById('p2').textContent = zh ? '2. 本地显卡 (0 积分) vs 云端 GPU 600 积分估算器' : '2. Local GPU (0 Credits) vs. Cloud GPU Estimator';
+      document.getElementById('mLocal').textContent = zh ? '本地显卡运行 (0 积分/次)' : 'Own Local GPU (0 credits)';
+      document.getElementById('mCloud').textContent = zh ? '云端租卡 + AI 调试' : 'Cloud GPU + AI Debug';
+      document.getElementById('lRuns').textContent = zh ? '每月新建/修复工作流次数' : 'Workflow builds / fixes per month';
+      calc();
+    }
+    setClient('claude_desktop');
+    calc();
+  </script>
+</body>
+</html>

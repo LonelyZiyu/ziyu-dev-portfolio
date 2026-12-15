@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SeatingChartPlan — Head Table Overlap Fix &amp; zh-CN Wedding Studio Preview (by Ziyu)</title>
+  <style>
+    :root {
+      --bg: #0a0d16; --panel: #131929; --border: #263450;
+      --text: #f8fafc; --muted: #94a3b8; --accent: #f472b6; --gold: #fbbf24; --ok: #34d399;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "PingFang SC", "Noto Sans CJK SC", sans-serif;
+      background: radial-gradient(circle at 80% 0%, #3b1332 0%, var(--bg) 45%);
+      color: var(--text); line-height: 1.6;
+    }
+    .banner {
+      background: rgba(244,114,182,0.14); border-bottom: 1px solid rgba(244,114,182,0.3);
+      padding: 10px 18px; text-align: center; font-size: 0.85rem; color: #fbcfe8;
+    }
+    .wrap { max-width: 1040px; margin: 0 auto; padding: 26px 22px 54px; }
+    header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; flex-wrap: wrap; gap: 12px; }
+    .brand { font-weight: 800; font-size: 1.2rem; }
+    .brand span { color: var(--gold); }
+    .lang-btn {
+      background: var(--panel); border: 1px solid var(--border); color: var(--text);
+      padding: 7px 14px; border-radius: 9px; cursor: pointer; font-weight: 600; font-size: 0.85rem;
+    }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.65rem); line-height: 1.18; margin-bottom: 12px; }
+    h1 span { color: var(--gold); }
+    .sub { color: var(--muted); max-width: 740px; margin-bottom: 24px; }
+    .card { background: var(--panel); border: 1px solid var(--border); border-radius: 16px; padding: 22px; margin-bottom: 20px; }
+    .card h2 { font-size: 1.05rem; margin-bottom: 14px; }
+    .controls { display: flex; flex-wrap: wrap; gap: 14px; align-items: center; margin-bottom: 18px; font-size: 0.88rem; }
+    .controls label { display: inline-flex; align-items: center; gap: 7px; cursor: pointer; background: #0b101d; border: 1px solid var(--border); padding: 7px 12px; border-radius: 9px; }
+    .stage {
+      background: #fffdf9; color: #1e293b; border-radius: 14px; padding: 24px;
+      border: 1px solid #e2e8f0;
+    }
+    .head-table-wrap { text-align: center; margin-bottom: 24px; }
+    .pills {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(115px, 1fr));
+      gap: 8px; max-width: 780px; margin: 0 auto 12px;
+    }
+    .pill {
+      background: #fdf2f8; border: 1px solid #f9a8d4; color: #831843;
+      font-size: 0.78rem; font-weight: 700; padding: 6px 8px; border-radius: 999px;
+      white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+    }
+    .head-bar {
+      max-width: 780px; margin: 0 auto; background: #1e293b; color: #fef3c7;
+      padding: 10px; border-radius: 10px; font-weight: 700; font-size: 0.9rem; letter-spacing: 0.04em;
+    }
+    .tables { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .round-tbl {
+      background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 14px;
+      padding: 14px; text-align: center;
+    }
+    .round-tbl strong { display: block; color: #0f172a; font-size: 0.95rem; }
+    .round-tbl span { font-size: 0.78rem; color: #64748b; }
+    .badge-ok { color: var(--ok); font-size: 0.85rem; margin-top: 10px; display: block; }
+  </style>
+</head>
+<body>
+  <div class="banner">
+    Live Fix &amp; <code>zh-CN</code> Preview built by Ziyu for <strong>seatingchartplan.com</strong> — Fixing Head Table Guest-Pill Overlap + Native Chinese Banquet UI.
+  </div>
+  <div class="wrap">
+    <header>
+      <div class="brand">SeatingChart<span>Plan</span> · Clean Layout &amp; zh-CN Concept</div>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">Switch to English (EN)</button>
+    </header>
+
+    <h1 id="h1">导入 CSV 宾客表，一键生成 <span>300-DPI 高清矢量婚礼席位图</span></h1>
+    <p class="sub" id="sub">原生支持 Noto Sans SC 简体中文印刷字体与「自动跳过 4 / 13 不吉利桌号」，一次性买断仅 $19（500人）/$29（1000人），无订阅套路。</p>
+
+    <div class="card">
+      <h2 id="p1">修复后的主桌（Head Table）防重叠排版 + 避讳桌号实时演示</h2>
+      <div class="controls">
+        <label><input type="checkbox" id="skip4" checked onchange="render()" /> <span id="lSkip">自动跳过 4 号与 13 号桌（中式/西式婚宴吉数）</span></label>
+        <label><input type="checkbox" id="useZh" checked onchange="render()" /> <span id="lNames">中式婚宴宾客样例</span></label>
+      </div>
+      <div class="stage">
+        <div class="head-table-wrap">
+          <div class="pills" id="headPills"></div>
+          <div class="head-bar" id="headBar">主桌 · HEAD TABLE（6 位贵宾 · 零重叠自适应网格 ✓）</div>
+        </div>
+        <div class="tables" id="roundTables"></div>
+      </div>
+      <span class="badge-ok" id="note">✓ 修复原首屏工作台主桌标签重叠截断问题（采用响应式 Grid 替代固定绝对偏移），并补齐面向华人婚礼与婚庆公司的简体中文完整界面。</span>
+    </div>
+  </div>
+
+  <script>
+    let zh = true;
+    const zhGuests = ['1 · 林嘉诚', '2 · 苏婉清', '3 · 林父', '4 · 林母', '5 · 苏父', '6 · 苏母'];
+    const enGuests = ['1 · Elena R.', '2 · Liam A.', '3 · Sophia M.', '4 · Lucas Ø.', '5 · Clara B.', '6 · Noah K.'];
+    function render() {
+      const skip = document.getElementById('skip4').checked;
+      const cn = document.getElementById('useZh').checked;
+      const list = cn ? zhGuests : enGuests;
+      document.getElementById('headPills').innerHTML = list.map(g => `<div class="pill" title="${g}">${g}</div>`).join('');
+      const nums = [];
+      let n = 1;
+      while (nums.length < 5) {
+        if (skip && (n === 4 || n === 13)) { n++; continue; }
+        nums.push(n++);
+      }
+      document.getElementById('roundTables').innerHTML = nums.map(num =>
+        `<div class="round-tbl"><strong>${zh ? `第 ${num} 桌` : `Table ${num}`}</strong><span>${zh ? '10 位宾客 · 300-DPI 矢量' : '10 Guests · 300-DPI Vector'}</span></div>`
+      ).join('');
+    }
+    function toggleLang() {
+      zh = !zh;
+      document.getElementById('langBtn').textContent = zh ? 'Switch to English (EN)' : '切换简体中文 (zh-CN)';
+      document.getElementById('h1').innerHTML = zh
+        ? '导入 CSV 宾客表，一键生成 <span>300-DPI 高清矢量婚礼席位图</span>'
+        : '300-DPI Vector Wedding <span>Seating Charts From CSV</span>';
+      document.getElementById('sub').textContent = zh
+        ? '原生支持 Noto Sans SC 简体中文印刷字体与「自动跳过 4 / 13 不吉利桌号」，一次性买断仅 $19（500人）/$29（1000人），无订阅套路。'
+        : 'Built-in Noto Sans SC CJK glyph support and automatic skipping of unlucky table numbers (4 & 13). One-time Print Pass $19 / Complete Event Pass $29.';
+      document.getElementById('p1').textContent = zh ? '修复后的主桌（Head Table）防重叠排版 + 避讳桌号实时演示' : 'Fixed Zero-Overlap Head Table Layout + Unlucky Table Skipper';
+      document.getElementById('headBar').textContent = zh ? '主桌 · HEAD TABLE（6 位贵宾 · 零重叠自适应网格 ✓）' : 'HEAD TABLE (6 Guests · Zero-Overlap Responsive Grid ✓)';
+      render();
+    }
+    render();
+  </script>
+</body>
+</html>
