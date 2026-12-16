@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Rendermate — End-to-End Agent Video & AI Model Cost Simulator</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f4f4f4;
+    --border: #e5e5e5;
+    --ink: #111111;
+    --muted: #57606a;
+    --link: #0550ae;
+    --accent: #10233f;
+    --yellow: #ffd84d;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .header {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .logo-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  .logo-sq {
+    width: 26px;
+    height: 26px;
+    background: var(--ink);
+    color: #fff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 14px;
+    border-radius: 4px;
+  }
+  .tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 999px;
+    color: var(--muted);
+  }
+  .wrap {
+    max-width: 1040px;
+    margin: 30px auto 64px;
+    padding: 0 24px;
+  }
+  h1 {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 26px;
+    max-width: 720px;
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+    gap: 24px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .panel {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 22px;
+    background: #fcfcfc;
+  }
+  .panel h2 {
+    font-size: 14px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    margin: 0 0 16px;
+  }
+  .ctrl {
+    margin-bottom: 16px;
+  }
+  .ctrl-top {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 6px;
+  }
+  .ctrl-val {
+    font-family: var(--mono);
+    color: var(--link);
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--ink);
+  }
+  select {
+    width: 100%;
+    padding: 9px 11px;
+    border: 1px solid var(--border);
+    border-radius: 7px;
+    background: #fff;
+    font-size: 13px;
+    color: var(--ink);
+  }
+  .presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 18px;
+  }
+  .pill {
+    border: 1px solid var(--border);
+    background: #fff;
+    color: var(--ink);
+    padding: 6px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .pill.active {
+    background: var(--ink);
+    color: #fff;
+    border-color: var(--ink);
+  }
+  .total-card {
+    background: #fff;
+    border: 1px solid var(--ink);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .total-label {
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--muted);
+    font-weight: 700;
+  }
+  .total-num {
+    font-size: 38px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 4px 0;
+  }
+  .total-sub {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .breakdown {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .breakdown td {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .breakdown td:last-child {
+    text-align: right;
+    font-family: var(--mono);
+    font-weight: 600;
+  }
+  .highlight-row td {
+    color: var(--ink);
+    font-weight: 700;
+    border-bottom: none;
+    padding-top: 10px;
+  }
+  .callout {
+    background: #fffbea;
+    border: 1px solid #f0d77a;
+    border-radius: 8px;
+    padding: 10px 12px;
+    font-size: 12px;
+    margin-bottom: 16px;
+  }
+  pre {
+    font-family: var(--mono);
+    font-size: 11.5px;
+    background: #111111;
+    color: #f4f4f4;
+    padding: 14px;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 0;
+  }
+  .copy-btn {
+    margin-top: 10px;
+    background: var(--ink);
+    color: #fff;
+    border: none;
+    padding: 9px 16px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+</style>
+</head>
+<body>
+  <div class="header">
+    <div class="logo-wrap"><span class="logo-sq">R</span> Rendermate <span style="font-weight:400;color:var(--muted);">/pricing upgrade preview</span></div>
+    <span class="tag">Unified Render + AI Models + 5% Top-Up Estimator</span>
+  </div>
+
+  <div class="wrap">
+    <h1>End-to-End Agent Video Cost Simulator</h1>
+    <p class="subtitle">Current <code>/pricing</code> only estimates basic render &amp; storage—omitting AI clip generation, ElevenLabs voiceover, and the 5% prepaid balance fee. This drop-in widget unifies all heterogeneous rates into one predictable per-video &amp; monthly budget.</p>
+
+    <div class="presets" id="presets">
+      <button type="button" class="pill active" data-preset="saas">SaaS Changelog (25 × 1m)</button>
+      <button type="button" class="pill" data-preset="ads">AI UGC Ads (100 × 30s)</button>
+      <button type="button" class="pill" data-preset="rec">Browser Agent Demos (40 × 2m)</button>
+    </div>
+
+    <div class="grid">
+      <div class="panel">
+        <h2>1. Workload Parameters</h2>
+
+        <div class="ctrl">
+          <div class="ctrl-top"><span>Videos per month</span><span class="ctrl-val" id="vCountLbl">25 videos</span></div>
+          <input type="range" id="vCount" min="5" max="300" step="5" value="25">
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top"><span>Final video length</span><span class="ctrl-val" id="vLenLbl">60 sec</span></div>
+          <input type="range" id="vLen" min="15" max="300" step="15" value="60">
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top"><span>Render compute tier</span></div>
+          <select id="renderTier">
+            <option value="0.015">Standard GPU Render ($0.015 / min)</option>
+            <option value="0.08">Fast GPU Render ($0.08 / min)</option>
+          </select>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top"><span>AI B-roll clips per video (seconds)</span><span class="ctrl-val" id="aiSecLbl">10 sec/video</span></div>
+          <input type="range" id="aiSec" min="0" max="60" step="5" value="10">
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top"><span>AI video model</span></div>
+          <select id="aiModel">
+            <option value="0.0528">Kling 4.5 ($0.0528 / sec)</option>
+            <option value="0.05">MiniMax H3 / Wan 3.0 ($0.05 / sec)</option>
+            <option value="0.10">VEED Fabric 2.0 ($0.10 / sec)</option>
+            <option value="0">None (Code / Screen-only)</option>
+          </select>
+        </div>
+
+        <div class="ctrl">
+          <div class="ctrl-top"><span>ElevenLabs TTS voiceover</span></div>
+          <select id="ttsRate">
+            <option value="0.04">ElevenLabs Standard ($0.04 / 1K chars · ~900 chars/min)</option>
+            <option value="0.08">ElevenLabs Pro ($0.08 / 1K chars · ~900 chars/min)</option>
+            <option value="0">No AI voiceover</option>
+          </select>
+        </div>
+
+        <div class="ctrl" style="margin-bottom:0;">
+          <div class="ctrl-top"><span>Cloud browser recorder minutes / video</span><span class="ctrl-val" id="recMinLbl">0 min</span></div>
+          <input type="range" id="recMin" min="0" max="10" step="1" value="0">
+        </div>
+      </div>
+
+      <div>
+        <div class="total-card">
+          <div class="total-label">Estimated Monthly Prepaid Spend</div>
+          <div class="total-num" id="grandTotal">$16.57</div>
+          <div class="total-sub" id="perVideoSub">$0.66 / rendered video (incl. 5% prepaid balance fee)</div>
+        </div>
+
+        <div class="callout" id="deltaNote">
+          Basic render-only estimator shows <strong>$0.50/mo</strong> — AI models account for <strong>97%</strong> of actual agent spend!
+        </div>
+
+        <div class="panel">
+          <h2>2. Transparent Line-Item Breakdown</h2>
+          <table class="breakdown">
+            <tr><td>GPU Render + Transfer ($0.03/GB)</td><td id="cRender">$0.48</td></tr>
+            <tr><td>AI Video Model Pass-Through</td><td id="cAi">$13.20</td></tr>
+            <tr><td>ElevenLabs TTS Voiceover</td><td id="cTts">$0.90</td></tr>
+            <tr><td>Cloud Browser Recorder ($0.90/hr)</td><td id="cRec">$0.00</td></tr>
+            <tr><td>Storage ($0.025/GB-mo) + Delivery</td><td id="cStore">$0.20</td></tr>
+            <tr><td>5% Prepaid Balance Top-Up Fee</td><td id="cFee">$0.74</td></tr>
+            <tr class="highlight-row"><td>Recommended Top-Up Balance</td><td id="cTotal">$15.52</td></tr>
+          </table>
+
+          <pre id="mcpSnippet"></pre>
+          <button type="button" class="copy-btn" id="copyBtn">Copy MCP Budget Guard JSON</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const ids = ['vCount','vLen','renderTier','aiSec','aiModel','ttsRate','recMin'];
+  const el = id => document.getElementById(id);
+
+  function fmt(n) { return '$' + n.toFixed(2); }
+
+  function calc() {
+    const count = +el('vCount').value;
+    const lenSec = +el('vLen').value;
+    const lenMin = lenSec / 60;
+    const renderRate = +el('renderTier').value;
+    const aiSec = +el('aiSec').value;
+    const aiRate = +el('aiModel').value;
+    const ttsRate = +el('ttsRate').value;
+    const recMin = +el('recMin').value;
+
+    el('vCountLbl').textContent = count + ' videos';
+    el('vLenLbl').textContent = lenSec + ' sec';
+    el('aiSecLbl').textContent = aiSec + ' sec/video';
+    el('recMinLbl').textContent = recMin + ' min';
+
+    const estGb = count * (lenMin * 0.045); // ~45MB per rendered 1080p min
+    const cRender = count * lenMin * renderRate + estGb * 0.03;
+    const cAi = count * aiSec * aiRate;
+    const charsPerVideo = lenMin * 900;
+    const cTts = count * (charsPerVideo / 1000) * ttsRate;
+    const cRec = count * (recMin > 0 ? Math.max(3, recMin) : 0) * (0.90 / 60);
+    const cStore = estGb * 0.025 + (count * 0.002);
+
+    const subTotal = cRender + cAi + cTts + cRec + cStore;
+    const fee = subTotal * 0.05;
+    const total = subTotal + fee;
+    const renderOnly = cRender + cStore;
+    const aiShare = total > 0 ? Math.round(((cAi + cTts + cRec) / subTotal) * 100) : 0;
+
+    el('cRender').textContent = fmt(cRender);
+    el('cAi').textContent = fmt(cAi);
+    el('cTts').textContent = fmt(cTts);
+    el('cRec').textContent = fmt(cRec);
+    el('cStore').textContent = fmt(cStore);
+    el('cFee').textContent = fmt(fee);
+    el('cTotal').textContent = fmt(total);
+    el('grandTotal').textContent = fmt(total);
+    el('perVideoSub').textContent = `${fmt(total / count)} / rendered video (incl. 5% prepaid balance fee)`;
+    el('deltaNote').innerHTML = `Render-only estimator shows <strong>${fmt(renderOnly)}/mo</strong> — AI models &amp; recorders represent <strong>${aiShare}%</strong> of true agent spend.`;
+
+    const cfg = {
+      rendermate_monthly_budget: Number(total.toFixed(2)),
+      max_cost_per_video: Number((total / count).toFixed(3)),
+      videos_per_month: count,
+      render_tier: renderRate === 0.08 ? "fast_gpu" : "standard_gpu",
+      ai_video_sec_cap: aiSec,
+      include_topup_fee_pct: 5
+    };
+    el('mcpSnippet').textContent = JSON.stringify(cfg, null, 2);
+  }
+
+  ids.forEach(id => el(id).addEventListener('input', calc));
+
+  const presets = {
+    saas: { vCount: 25, vLen: 60, renderTier: '0.015', aiSec: 10, aiModel: '0.0528', ttsRate: '0.04', recMin: 0 },
+    ads:  { vCount: 100, vLen: 30, renderTier: '0.08', aiSec: 20, aiModel: '0.05', ttsRate: '0.08', recMin: 0 },
+    rec:  { vCount: 40, vLen: 120, renderTier: '0.015', aiSec: 0, aiModel: '0', ttsRate: '0.04', recMin: 4 }
+  };
+  document.querySelectorAll('#presets .pill').forEach(p => {
+    p.addEventListener('click', () => {
+      document.querySelectorAll('#presets .pill').forEach(x => x.classList.remove('active'));
+      p.classList.add('active');
+      const cfg = presets[p.dataset.preset];
+      Object.entries(cfg).forEach(([k, v]) => el(k).value = v);
+      calc();
+    });
+  });
+
+  el('copyBtn').addEventListener('click', () => {
+    navigator.clipboard.writeText(el('mcpSnippet').textContent);
+    el('copyBtn').textContent = 'Copied JSON!';
+    setTimeout(() => el('copyBtn').textContent = 'Copy MCP Budget Guard JSON', 1500);
+  });
+
+  calc();
+</script>
+</body>
+</html>
