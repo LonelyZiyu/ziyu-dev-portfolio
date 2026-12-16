@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SimpleIPAM — Zero-Login Public CIDR Calculator &amp; Pro Diff Preview (by Ziyu)</title>
+  <style>
+    :root { --bg:#070b14; --panel:#111827; --border:#24334d; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; --warn:#fbbf24; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; background:radial-gradient(circle at 80% 0%,#172554 0%,var(--bg) 45%); color:var(--text); line-height:1.6; }
+    .banner { background:rgba(56,189,248,0.12); border-bottom:1px solid rgba(56,189,248,0.28); padding:10px 18px; text-align:center; font-size:0.84rem; color:#bae6fd; }
+    .wrap { max-width:1020px; margin:0 auto; padding:28px 22px 54px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.15; margin-bottom:10px; }
+    h1 span { color:var(--accent); }
+    .sub { color:var(--muted); max-width:720px; margin-bottom:26px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:820px){ .grid{ grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:22px; }
+    .card h2 { font-size:1.05rem; margin-bottom:12px; }
+    input { width:100%; background:#060a12; border:1px solid var(--border); color:var(--text); padding:10px 12px; border-radius:9px; font-family:ui-monospace,Menlo,monospace; font-size:0.95rem; margin-bottom:14px; }
+    .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    .stat { background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:12px; }
+    .stat small { display:block; color:var(--muted); font-size:0.75rem; }
+    .stat strong { font-family:ui-monospace,Menlo,monospace; color:var(--ok); font-size:0.95rem; }
+    .diff { background:#060a12; border:1px solid #1e293b; border-radius:10px; padding:14px; font-family:ui-monospace,Menlo,monospace; font-size:0.8rem; line-height:1.65; }
+    .add { color:var(--ok); } .rem { color:#f87171; }
+    .fix { margin-top:20px; background:var(--panel); border:1px solid var(--ok); border-radius:14px; padding:16px 18px; font-size:0.86rem; color:#cbd5e1; }
+    code { background:#060a12; color:#7dd3fc; padding:2px 6px; border-radius:5px; }
+  </style>
+</head>
+<body>
+  <div class="banner">Drop-in Public <code>/tools/calculator</code> &amp; Pro Diff Preview built by Ziyu for <strong>simpleipam.com</strong> — Zero login redirect, zero 401 console errors.</div>
+  <div class="wrap">
+    <h1>Instant Public <span>CIDR Subnet Calculator</span> &amp; Pro Audit Preview</h1>
+    <p class="sub">Let NetOps &amp; MSP visitors use <code>CIDR Calculator</code> immediately without hitting a <code>/login</code> wall—and show them the Pro ($21/mo) config diff value right before <em>Sign in to Save</em>.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Zero-Login Public CIDR Calculator</h2>
+        <input id="cidr" value="10.24.16.0/22" oninput="calc()" />
+        <div class="stats" id="out"></div>
+      </div>
+      <div class="card">
+        <h2>2. Pro ($21/mo) Config Diff Bridge</h2>
+        <div class="diff">
+          <div># FortiGate Audit Diff (294 IPs · 19 Subnets)</div>
+          <div class="add">+ ADDED   10.24.20.0/24  VLAN_204_GUEST (254 hosts)</div>
+          <div class="rem">- REMOVED 192.168.99.0/24 LEGACY_DMZ_OLD</div>
+          <div style="color:var(--warn);">! OVERLAP 10.24.16.0/22 ↔ 10.24.18.0/24 (VLAN_18)</div>
+          <div style="margin-top:8px;color:#94a3b8;">✓ Export clean PDF audit report · Save 4+ hrs/client/mo</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="fix">
+      <strong>2 Live Bugs Caught on simpleipam.com/analyze:</strong> (1) Unauthenticated visits fire failing <code>GET /api/backend-token → 401</code> &amp; <code>[next-auth] CLIENT_FETCH_ERROR</code> in console; (2) Header renders a logged-in <code>U User</code> avatar while sidebar <code>CIDR Calculator</code> kicks visitors to <code>/login</code>. Happy to fix both + ship this public calculator for <strong>$50</strong> in 24h!
+    </div>
+  </div>
+  <script>
+    function ipToInt(ip){ return ip.split('.').reduce((a,o)=>(a<<8)+(parseInt(o,10)&255),0)>>>0; }
+    function intToIp(n){ return [(n>>>24)&255,(n>>>16)&255,(n>>>8)&255,n&255].join('.'); }
+    function calc(){
+      const val = document.getElementById('cidr').value.trim();
+      const m = val.match(/^(\d+\.\d+\.\d+\.\d+)\/(\d+)$/);
+      const box = document.getElementById('out');
+      if(!m || Number(m[2])>32){ box.innerHTML='<div class="stat"><small>Status</small><strong style="color:#f87171;">Enter valid CIDR (e.g. 10.24.16.0/22)</strong></div>'; return; }
+      const ip = ipToInt(m[1]), p = Number(m[2]);
+      const mask = p===0 ? 0 : (0xffffffff << (32-p)) >>> 0;
+      const net = (ip & mask) >>> 0;
+      const bcast = (net | (~mask >>> 0)) >>> 0;
+      const total = Math.pow(2, 32-p);
+      const usable = p>=31 ? total : Math.max(0, total-2);
+      const first = p>=31 ? net : (net+1)>>>0;
+      const last = p>=31 ? bcast : (bcast-1)>>>0;
+      const rows = [
+        ['Network Address', intToIp(net)+'/'+p],
+        ['Subnet Mask', intToIp(mask)],
+        ['Usable Range', `${intToIp(first)} – ${intToIp(last)}`],
+        ['Usable Hosts', usable.toLocaleString()],
+        ['Broadcast', intToIp(bcast)],
+        ['Wildcard Mask', intToIp((~mask)>>>0)]
+      ];
+      box.innerHTML = rows.map(r=>`<div class="stat"><small>${r[0]}</small><strong>${r[1]}</strong></div>`).join('');
+    }
+    calc();
+  </script>
+</body>
+</html>

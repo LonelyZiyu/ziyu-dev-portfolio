@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pebblestone — Clean Pricing Toggle, Seat Calculator &amp; Live MCP Demo (by Ziyu)</title>
+  <style>
+    :root { --bg:#070b14; --panel:#111827; --border:#24334d; --text:#f8fafc; --muted:#94a3b8; --accent:#38bdf8; --ok:#34d399; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Inter",sans-serif; background:radial-gradient(circle at 80% 0%,#172554 0%,var(--bg) 45%); color:var(--text); line-height:1.6; }
+    .banner { background:rgba(56,189,248,0.12); border-bottom:1px solid rgba(56,189,248,0.28); padding:10px 18px; text-align:center; font-size:0.84rem; color:#bae6fd; }
+    .wrap { max-width:1020px; margin:0 auto; padding:28px 22px 54px; }
+    h1 { font-size:clamp(1.8rem,4vw,2.6rem); line-height:1.15; margin-bottom:10px; }
+    h1 span { color:var(--accent); }
+    .sub { color:var(--muted); max-width:720px; margin-bottom:24px; }
+    .grid { display:grid; grid-template-columns:1fr 1fr; gap:20px; }
+    @media (max-width:820px){ .grid{ grid-template-columns:1fr; } }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:16px; padding:22px; }
+    .card h2 { font-size:1.05rem; margin-bottom:12px; }
+    .toggle { display:inline-flex; background:#0b1220; border:1px solid var(--border); border-radius:10px; padding:4px; margin-bottom:16px; }
+    .toggle button { background:transparent; border:none; color:var(--muted); padding:6px 14px; border-radius:7px; cursor:pointer; font-weight:700; font-size:0.84rem; }
+    .toggle button.active { background:var(--accent); color:#051020; }
+    .price-row { display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-top:12px; }
+    .tier { background:#0b1220; border:1px solid var(--border); border-radius:12px; padding:14px; }
+    .tier.hi { border-color:var(--ok); }
+    .tier strong { display:block; font-size:1.5rem; color:var(--ok); margin:4px 0; }
+    .chips { display:flex; gap:8px; flex-wrap:wrap; margin-bottom:10px; }
+    .chip { background:#0b1220; border:1px solid var(--border); color:#cbd5e1; padding:5px 10px; border-radius:8px; font-size:0.8rem; cursor:pointer; }
+    .chip.active { border-color:var(--accent); color:var(--accent); }
+    pre { background:#060a12; border:1px solid #1e293b; border-radius:10px; padding:14px; font-family:ui-monospace,Menlo,monospace; font-size:0.78rem; color:#a5f3fc; overflow-x:auto; }
+  </style>
+</head>
+<body>
+  <div class="banner">Drop-in Pricing Clarity Fix &amp; Live REST/MCP CRM Playground built by Ziyu for <strong>pebblestonecms.com</strong>.</div>
+  <div class="wrap">
+    <h1>Clean <span>Annual/Monthly Pricing</span> + Live REST &amp; MCP Demo Panel</h1>
+    <p class="sub">Replaces stacked dual prices (<code>$17</code>/<code>$24</code>) with a crisp billing toggle + <code>+$9/mo</code> seat calculator, and lets developers query the CRM Demo rows via REST &amp; MCP live.</p>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Fixed Billing Toggle + Seat Calculator</h2>
+        <div class="toggle">
+          <button id="bAnn" class="active" onclick="setBill('annual')">Annual (Save ~29%)</button>
+          <button id="bMon" onclick="setBill('monthly')">Monthly</button>
+        </div>
+        <label style="display:flex;justify-content:space-between;font-size:0.86rem;color:var(--muted);margin-bottom:6px;">
+          <span>Team Seats (+$9/extra seat)</span><strong id="vSeats" style="color:var(--text);">3 seats</strong>
+        </label>
+        <input type="range" id="seats" min="1" max="15" value="3" style="width:100%;" oninput="calc()" />
+        <div class="price-row">
+          <div class="tier hi"><small style="color:var(--muted);">Pro Plan</small><strong id="pPro">$35/mo</strong><span style="font-size:0.78rem;color:var(--muted);" id="pProSub">$17 base + 2 extra seats</span></div>
+          <div class="tier"><small style="color:var(--muted);">Enterprise</small><strong id="pEnt" style="color:var(--accent);">$169/mo</strong><span style="font-size:0.78rem;color:var(--muted);" id="pEntSub">Billed annually</span></div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>2. Interactive REST &amp; MCP Query on Demo CRM</h2>
+        <div class="chips">
+          <button class="chip active" onclick="showQ('rest', this)">GET /api/orders?status=paid</button>
+          <button class="chip" onclick="showQ('mcp', this)">MCP: query_table("clients")</button>
+        </div>
+        <pre id="qOut"></pre>
+      </div>
+    </div>
+  </div>
+  <script>
+    let billing = 'annual';
+    function setBill(b){
+      billing = b;
+      document.getElementById('bAnn').classList.toggle('active', b==='annual');
+      document.getElementById('bMon').classList.toggle('active', b==='monthly');
+      calc();
+    }
+    function calc(){
+      const s = Number(document.getElementById('seats').value);
+      document.getElementById('vSeats').textContent = `${s} seat${s>1?'s':''}`;
+      const proBase = billing==='annual' ? 17 : 24;
+      const entBase = billing==='annual' ? 169 : 249;
+      const extra = Math.max(0, s-1) * 9;
+      document.getElementById('pPro').textContent = `$${proBase + extra}/mo`;
+      document.getElementById('pProSub').textContent = `$${proBase} base + ${Math.max(0,s-1)} extra × $9 (${billing})`;
+      document.getElementById('pEnt').textContent = `$${entBase}/mo`;
+      document.getElementById('pEntSub').textContent = billing==='annual' ? 'Billed annually (save $80/mo)' : 'Billed monthly';
+    }
+    const queries = {
+      rest: `// GET https://pebblestonecms.com/api/v1/orders?status=paid\n{\n  "table": "Orders",\n  "rows": [\n    { "id": "ORD-1042", "client": "Northwind Co", "total": 1240, "status": "paid" },\n    { "id": "ORD-1043", "client": "Acme Labs", "total": 890, "status": "paid" }\n  ],\n  "latency_ms": 18\n}`,
+      mcp: `// MCP Tool Call: pebblestone.query_table\n{\n  "tool": "query_table",\n  "args": { "table": "Clients", "filter": "mrr > 500" },\n  "returned_rows": 4,\n  "write_guard": "read-only preview"\n}`
+    };
+    function showQ(k, el){
+      document.querySelectorAll('.chip').forEach(c=>c.classList.remove('active'));
+      if(el) el.classList.add('active');
+      document.getElementById('qOut').textContent = queries[k];
+    }
+    calc();
+    showQ('rest');
+  </script>
+</body>
+</html>
