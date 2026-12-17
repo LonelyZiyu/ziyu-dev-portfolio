@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ecommerce on Tap — Interactive Sponsor Media Kit Preview</title>
+<style>
+  :root {
+    --accent: #4f46e5;
+    --hero: #0f172a;
+    --bg: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; }
+  .ribbon { background: #eef2ff; color: #3730a3; border-bottom: 1px solid #c7d2fe; padding: 9px 16px; text-align: center; font-size: 13px; font-weight: 600; }
+  header { background: var(--hero); color: #fff; padding: 34px 22px 46px; }
+  .hero { max-width: 980px; margin: 0 auto; }
+  .kicker { display: inline-block; font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; background: rgba(255,255,255,0.12); padding: 4px 11px; border-radius: 999px; margin-bottom: 12px; }
+  h1 { margin: 0 0 8px; font-size: 34px; letter-spacing: -0.02em; line-height: 1.15; }
+  .host-line { color: #cbd5e1; font-size: 16px; margin: 0 0 22px; }
+  .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  @media (max-width: 680px) { .stats { grid-template-columns: 1fr; } }
+  .stat { background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.16); border-radius: 12px; padding: 16px; }
+  .stat-n { font-size: 26px; font-weight: 800; color: #fff; }
+  .stat-l { font-size: 12px; color: #94a3b8; text-transform: uppercase; letter-spacing: 0.05em; }
+  main { max-width: 980px; margin: 30px auto 60px; padding: 0 20px; display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 22px; align-items: start; }
+  @media (max-width: 800px) { main { grid-template-columns: 1fr; } }
+  .card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 22px; box-shadow: 0 4px 18px rgba(15,23,42,0.04); }
+  h2 { margin: 0 0 6px; font-size: 19px; }
+  .sub { margin: 0 0 16px; font-size: 13.5px; color: var(--muted); }
+  label { display: block; font-size: 12.5px; font-weight: 700; margin-bottom: 6px; }
+  select, input[type="range"] { width: 100%; margin-bottom: 14px; }
+  select { padding: 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; background: #fff; }
+  .chk { display: flex; align-items: center; gap: 9px; padding: 10px 12px; border: 1px solid var(--border); border-radius: 10px; margin-bottom: 10px; font-size: 13.5px; cursor: pointer; }
+  .chk input { width: 16px; height: 16px; accent-color: var(--accent); }
+  .price-box { background: #f8fafc; border: 2px solid var(--accent); border-radius: 14px; padding: 20px; text-align: center; margin-bottom: 16px; }
+  .p-k { font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.06em; color: var(--accent); font-weight: 700; }
+  .p-v { font-size: 40px; font-weight: 800; margin: 4px 0; }
+  .save { display: inline-block; background: #ecfdf5; color: #047857; font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; margin-top: 4px; }
+  .cta { display: block; width: 100%; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 13px; border-radius: 10px; font-size: 15px; margin-top: 14px; }
+  .note { margin-top: 16px; background: #f8fafc; border-left: 4px solid var(--accent); padding: 12px 14px; border-radius: 8px; font-size: 12.5px; color: var(--muted); }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; margin-top: 10px; }
+  td { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+  td:last-child { text-align: right; font-weight: 700; color: var(--ink); }
+</style>
+</head>
+<body>
+  <div class="ribbon">Interactive Sponsor Media Kit Preview built for Ecommerce on Tap · Customizable in 24h ($65)</div>
+  <header>
+    <div class="hero">
+      <span class="kicker">Official 2026 Sponsorship Media Kit</span>
+      <h1>Ecommerce on Tap</h1>
+      <p class="host-line">Hosted by <strong>Sourcify &amp; Izba Consulting</strong> · DTC E-Commerce, Supply Chain &amp; Brand Scaling</p>
+      <div class="stats">
+        <div class="stat"><div class="stat-n">146+</div><div class="stat-l">Published Episodes (Active Dec 8, 2026)</div></div>
+        <div class="stat"><div class="stat-n">100%</div><div class="stat-l">Host-Read Native Trust</div></div>
+        <div class="stat"><div class="stat-n">High-Intent</div><div class="stat-l">High-value DTC brand founders, Shopify merchants &amp; ops leaders</div></div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="card">
+      <h2>Build Your Sponsorship Package</h2>
+      <p class="sub">Brands can instantly price single spots or discounted 4- and 8-episode campaigns (all placeholder rates customizable to your exact CPM/downloads).</p>
+
+      <label for="slot">Ad Placement Format</label>
+      <select id="slot">
+        <option value="325">Pre-Roll (30s Host-Read Intro) — $325/ep</option>
+        <option value="500" selected>Mid-Roll (60s Native Story + Show Notes Link) — $500/ep</option>
+        <option value="1100">Dedicated Sponsor Spotlight / Interview — $1100/ep</option>
+      </select>
+
+      <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;">
+        <span>Campaign Length</span><span id="epLbl" style="color:var(--accent);">4 episodes (10% bundle savings)</span>
+      </div>
+      <input type="range" id="eps" min="1" max="12" step="1" value="4">
+
+      <label class="chk">
+        <input type="checkbox" id="addNews" checked>
+        <span>Add <strong>Show Notes + Newsletter Feature</strong> (+$100/ep)</span>
+      </label>
+      <label class="chk">
+        <input type="checkbox" id="addClip">
+        <span>Add <strong>Vertical Social Clip / LinkedIn Shoutout</strong> (+$150/ep)</span>
+      </label>
+
+      <div class="note">
+        <strong>Why this wins higher brand deals:</strong> Podcast RSS links to a bare SoundCloud profile (soundcloud.com/sourcify-ecommerce-on-tap) with zero sponsor kit for B2B e-comm SaaS brands! Sending brands a sleek interactive rate-card link instantly positions your show for higher-budget multi-episode campaigns!
+      </div>
+    </div>
+
+    <div class="card">
+      <div class="price-box">
+        <div class="p-k">Estimated Sponsorship Campaign</div>
+        <div class="p-v" id="totOut">$1,620</div>
+        <div style="font-size:13px;color:var(--muted);" id="perEp">$405 / episode effective rate</div>
+        <div class="save" id="saveTag">10% Multi-Episode Bundle Discount Applied</div>
+        <a class="cta" id="mailCta" href="mailto:info@trysourcify.com?subject=Podcast%20Sponsorship%20Inquiry">Book Campaign with Sourcify &amp; Izba Consulting &rarr;</a>
+      </div>
+
+      <table>
+        <tr><td>Base Ad Spots</td><td id="bBase">$1,400</td></tr>
+        <tr><td>Add-Ons (Notes / Social)</td><td id="bAdd">$400</td></tr>
+        <tr><td>Multi-Episode Discount</td><td id="bDisc" style="color:#047857;">-$180</td></tr>
+        <tr><td>Direct Sponsor Contact</td><td>info@trysourcify.com</td></tr>
+      </table>
+    </div>
+  </main>
+
+<script>
+  const el = id => document.getElementById(id);
+  function calc() {
+    const rate = +el('slot').value;
+    const n = +el('eps').value;
+    const add = (el('addNews').checked ? 100 : 0) + (el('addClip').checked ? 150 : 0);
+    const discPct = n >= 8 ? 0.15 : (n >= 4 ? 0.10 : 0);
+    const base = rate * n;
+    const addTot = add * n;
+    const gross = base + addTot;
+    const disc = Math.round(gross * discPct);
+    const net = gross - disc;
+
+    el('epLbl').textContent = n + (n === 1 ? ' episode' : ' episodes') + (discPct ? ` (${Math.round(discPct*100)}% bundle savings)` : '');
+    el('bBase').textContent = '$' + base.toLocaleString();
+    el('bAdd').textContent = '$' + addTot.toLocaleString();
+    el('bDisc').textContent = disc ? '-$' + disc.toLocaleString() : '$0';
+    el('totOut').textContent = '$' + net.toLocaleString();
+    el('perEp').textContent = '$' + Math.round(net / n).toLocaleString() + ' / episode effective rate';
+    el('saveTag').style.display = disc ? 'inline-block' : 'none';
+    el('saveTag').textContent = `${Math.round(discPct*100)}% Multi-Episode Discount (-$${disc.toLocaleString()})`;
+    const subj = encodeURIComponent(`Sponsorship Inquiry: ${n}-Episode Campaign on Ecommerce on Tap`);
+    const body = encodeURIComponent(`Hi Sourcify,\n\nWe'd love to sponsor ${n} episode(s) of Ecommerce on Tap (estimated budget ~$${net.toLocaleString()}). What dates are open next month?`);
+    el('mailCta').href = `mailto:info@trysourcify.com?subject=${subj}&body=${body}`;
+  }
+  ['slot','eps','addNews','addClip'].forEach(i => el(i).addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>
