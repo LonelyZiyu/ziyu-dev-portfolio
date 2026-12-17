@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Arizona Keys Locksmith — Modern Mobile Redesign Preview</title>
+<style>
+  :root {
+    --accent: #c2410c;
+    --accent-dark: #9a3412;
+    --hero: #1e293b;
+    --bg: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 72px; }
+  .preview-ribbon { background: #ecfdf5; color: #065f46; border-bottom: 1px solid #a7f3d0; padding: 9px 16px; text-align: center; font-size: 13px; font-weight: 600; }
+  header { background: var(--hero); color: #fff; padding: 18px 24px 48px; }
+  .nav { max-width: 1020px; margin: 0 auto 32px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+  .call-pill { background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+  .call-pill:hover { background: var(--accent-dark); }
+  .hero-inner { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+  @media (max-width: 800px) { .hero-inner { grid-template-columns: 1fr; } }
+  .trust-badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #f8fafc; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+  h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; }
+  .hero-sub { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+  .hero-meta { font-size: 13px; color: #94a3b8; display: flex; flex-direction: column; gap: 6px; }
+  .quote-card { background: #fff; color: var(--ink); border-radius: 16px; padding: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.28); }
+  .quote-card h2 { margin: 0 0 4px; font-size: 18px; }
+  .quote-card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+  select, input[type="range"] { width: 100%; margin-bottom: 12px; }
+  select { padding: 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; background: #fff; }
+  .est-box { background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; margin: 10px 0 14px; }
+  .est-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+  .est-v { font-size: 28px; font-weight: 800; color: var(--accent); margin: 2px 0; }
+  .btn-cta { display: block; width: 100%; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 12px; border-radius: 10px; font-size: 15px; }
+  .btn-cta:hover { background: var(--accent-dark); }
+  main { max-width: 1020px; margin: 36px auto; padding: 0 20px; }
+  .sec-title { font-size: 22px; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
+  @media (max-width: 680px) { .svc-grid { grid-template-columns: 1fr; } }
+  .svc-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .svc-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .svc-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; }
+  .svc-range { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .audit-card { background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid var(--accent); border-radius: 12px; padding: 20px; }
+  .audit-card h3 { margin: 0 0 10px; font-size: 16px; }
+  .audit-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+  .audit-card li { margin-bottom: 6px; }
+  .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--hero); padding: 10px 16px; display: flex; justify-content: center; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }
+  .mobile-bar a { background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; padding: 11px 28px; border-radius: 999px; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="preview-ribbon">Custom Mobile-First Redesign Concept for Arizona Keys Locksmith · Ready to Launch in 24 Hours ($85)</div>
+  <header>
+    <div class="nav">
+      <div class="logo">Arizona Keys Locksmith</div>
+      <a class="call-pill" href="tel:+14809417239">Call Now: (480) 941-7239</a>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <span class="trust-badge">Family-Owned Since 2008 · Licensed, Bonded &amp; Insured</span>
+        <h1>Locally Owned Phoenix &amp; East Valley Mobile Locksmith Since 2008</h1>
+        <p class="hero-sub">Clean, fast-loading mobile experience designed so local customers can check pricing and call you in one tap—without squinting or bouncing to competitors.</p>
+        <div class="hero-meta">
+          <div><strong>Service Area:</strong> Serving Phoenix, Scottsdale &amp; East Valley, AZ</div>
+          <div><strong>Availability:</strong> Licensed, Bonded &amp; Insured · Locally Owned Since 2008</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <h2>Instant Ballpark Quote</h2>
+        <p>Select your service to see a fast estimate before calling.</p>
+        <label for="svcSel">Service Needed</label>
+        <select id="svcSel"><option value="0" data-lo="85" data-hi="145">Residential Rekey &amp; Smart Locks ($85–$145)</option><option value="1" data-lo="120" data-hi="195">Airbnb Keypad &amp; Turnover Setup ($120–$195)</option><option value="2" data-lo="90" data-hi="180">Automotive Key &amp; Lockout Help ($90–$180)</option><option value="3" data-lo="135" data-hi="250">Commercial Master Key Systems ($135–$250)</option></select>
+
+        <label for="urgSel">Timing / Priority</label>
+        <select id="urgSel">
+          <option value="1">Standard Scheduled Visit</option>
+          <option value="1.2">Same-Day / Priority Dispatch</option>
+        </select>
+
+        <div class="est-box">
+          <div class="est-k">Estimated Range</div>
+          <div class="est-v" id="estOut">$75 – $110</div>
+          <div style="font-size:11.5px;color:var(--muted);">Final quote confirmed upfront before work begins</div>
+        </div>
+        <a class="btn-cta" href="tel:+14809417239">Tap to Call (480) 941-7239</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="sec-title">Core Local Services</h2>
+    <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-title">Residential Rekey &amp; Smart Locks</div>
+          <p class="svc-desc">Protect new homes, rentals, and Airbnb properties fast.</p>
+          <div class="svc-range">Typical range: $85 – $145</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-title">Airbnb Keypad &amp; Turnover Setup</div>
+          <p class="svc-desc">Reliable smart-lock installation &amp; code management for hosts.</p>
+          <div class="svc-range">Typical range: $120 – $195</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-title">Automotive Key &amp; Lockout Help</div>
+          <p class="svc-desc">Mobile car unlocking and key replacement across East Valley.</p>
+          <div class="svc-range">Typical range: $90 – $180</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-title">Commercial Master Key Systems</div>
+          <p class="svc-desc">Storefront locks, panic bars, and office rekeying.</p>
+          <div class="svc-range">Typical range: $135 – $250</div>
+        </div></div>
+
+    <div class="audit-card">
+      <h3>What This $85 Upgrade Fixes on Your Current Site</h3>
+      <ul><li>Removes the broken HTML comment (&#x27;--&gt;&#x27;) &amp; stale &#x27;on vacation returning Monday, October 7&#x27; banner currently scaring away live customers!</li><li>Removes leftover &#x27;(999) 999-9999&#x27; placeholder phone number &amp; outdated &#x27;Copyright 2020&#x27; footer.</li><li>Highlights your 18-year reputation + Airbnb Solution specialty with instant mobile quote estimator.</li></ul>
+    </div>
+  </main>
+
+  <div class="mobile-bar">
+    <a href="tel:+14809417239">Tap to Call Arizona Keys Locksmith: (480) 941-7239</a>
+  </div>
+
+<script>
+  const svc = document.getElementById('svcSel');
+  const urg = document.getElementById('urgSel');
+  const out = document.getElementById('estOut');
+  function calc() {
+    const opt = svc.options[svc.selectedIndex];
+    const m = parseFloat(urg.value);
+    const lo = Math.round(parseFloat(opt.dataset.lo) * m);
+    const hi = Math.round(parseFloat(opt.dataset.hi) * m);
+    out.textContent = '$' + lo.toLocaleString() + ' – $' + hi.toLocaleString();
+  }
+  svc.addEventListener('change', calc);
+  urg.addEventListener('change', calc);
+  calc();
+</script>
+</body>
+</html>

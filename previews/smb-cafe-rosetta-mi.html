@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cafe Rosetta — Mobile-First Menu & Ordering Preview</title>
+<style>
+  :root {
+    --accent: #7c2d12;
+    --accent-soft: #fff7ed;
+    --hero: #1c1917;
+    --bg: #faf8f5;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --border: #e7e5e4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 76px; }
+  .ribbon { background: #fef3c7; color: #92400e; border-bottom: 1px solid #fde68a; padding: 9px 16px; text-align: center; font-size: 13px; font-weight: 600; }
+  header { background: var(--hero); color: #fff; padding: 24px 20px 38px; }
+  .hero { max-width: 920px; margin: 0 auto; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .brand { font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 700; }
+  .call-btn { background: var(--accent); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; margin: 0 0 8px; line-height: 1.2; }
+  .sub { color: #d6d3d1; font-size: 15px; margin: 0 0 18px; max-width: 680px; }
+  .info-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 14px; font-size: 13px; }
+  @media (max-width: 700px) { .info-strip { grid-template-columns: 1fr; } }
+  .info-strip strong { display: block; color: #fde68a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  main { max-width: 920px; margin: 28px auto; padding: 0 20px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab-btn { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .menu-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 18px rgba(28,25,23,0.04); }
+  .dish { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .dish:last-child { border-bottom: none; }
+  .dish-name { font-weight: 700; font-size: 16px; margin-bottom: 3px; }
+  .dish-desc { font-size: 13.5px; color: var(--muted); }
+  .dish-tag { flex-shrink: 0; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .catering-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+  .catering-box h2 { margin: 0 0 6px; font-size: 18px; }
+  .catering-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 8px 0; }
+  .est-pill { background: var(--accent-soft); color: var(--accent); padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 16px; }
+  .audit { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px; }
+  .audit h3 { margin: 0 0 8px; font-size: 15.5px; }
+  .audit ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+  .audit li { margin-bottom: 5px; }
+  .sticky { position: fixed; bottom: 0; left: 0; right: 0; background: var(--hero); padding: 10px 16px; display: flex; justify-content: center; gap: 10px; }
+  .sticky a { background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 11px 24px; border-radius: 999px; font-size: 14.5px; }
+</style>
+</head>
+<body>
+  <div class="ribbon">Mobile-First Website &amp; Menu Redesign Concept for Cafe Rosetta · Ready in 24 Hours ($50)</div>
+  <header>
+    <div class="hero">
+      <div class="top-row">
+        <div class="brand">Cafe Rosetta</div>
+        <a class="call-btn" href="tel:+19063375500">Call: (906) 337-5500</a>
+      </div>
+      <h1>Independent Family-Owned Coffeehouse, Scratch Bakery &amp; Kitchen in Calumet, MI</h1>
+      <p class="sub">Warm locally roasted espresso, house-made sourdough &amp; crepes in historic Calumet</p>
+      <div class="info-strip">
+        <div><strong>Location</strong>104 5th St, Calumet, MI 49913</div>
+        <div><strong>Hours</strong>Mon – Sat: 7:00 AM – 2:00 PM · Sun: Closed</div>
+        <div><strong>Direct Phone</strong>(906) 337-5500</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" id="tabs"><button type="button" class="tab-btn active" data-cat="0">Coffee &amp; Espresso</button><button type="button" class="tab-btn" data-cat="1">Scratch Bakery</button><button type="button" class="tab-btn" data-cat="2">Breakfast &amp; Lunch</button></div>
+    <div class="menu-card"><div class="panel" data-panel="0" style="display:block">
+            <div class="dish">
+              <div>
+                <div class="dish-name">House Specialty Lattes</div>
+                <div class="dish-desc">Handcrafted espresso drinks with house syrups and velvety steamed milk.</div>
+              </div>
+              <span class="dish-tag">Fresh Brewed</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Locally Roasted Drip &amp; Pour-Over</div>
+                <div class="dish-desc">Smooth morning roasts perfect for Keweenaw mornings.</div>
+              </div>
+              <span class="dish-tag">Daily Roast</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Artisan Teas &amp; Hot Cocoa</div>
+                <div class="dish-desc">Cozy caffeine-free favorites served hot or iced.</div>
+              </div>
+              <span class="dish-tag">All Day</span>
+            </div></div><div class="panel" data-panel="1" style="display:none">
+            <div class="dish">
+              <div>
+                <div class="dish-name">Small-Batch Morning Pastries</div>
+                <div class="dish-desc">Scratch-made scones, muffins, cinnamon rolls &amp; house-made sourdough breads.</div>
+              </div>
+              <span class="dish-tag">Baked Daily</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Homemade Cakes &amp; Sweet Treats</div>
+                <div class="dish-desc">Crafted from scratch in our Calumet kitchen.</div>
+              </div>
+              <span class="dish-tag">Limited Daily</span>
+            </div></div><div class="panel" data-panel="2" style="display:none">
+            <div class="dish">
+              <div>
+                <div class="dish-name">Breakfast Bagel Sandwiches &amp; Crepes</div>
+                <div class="dish-desc">Made-to-order omelets, breakfast bowls, French toast &amp; house crepes.</div>
+              </div>
+              <span class="dish-tag">Morning</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Scratch-Made Soups &amp; Sandwiches</div>
+                <div class="dish-desc">Warm rotating soups and artisan sandwiches on house bread.</div>
+              </div>
+              <span class="dish-tag">Lunch</span>
+            </div></div></div>
+
+    <div class="catering-box">
+      <h2>Quick Party / Catering Tray Planner</h2>
+      <div style="font-size:13.5px;color:var(--muted);">Planning a family gathering or office lunch? Slide guest count for an instant serving recommendation:</div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13.5px;margin-top:12px;">
+        <span>Estimated Guests</span><span id="gLbl" style="color:var(--accent);">25 guests</span>
+      </div>
+      <input type="range" id="guests" min="10" max="120" step="5" value="25">
+      <div class="catering-row">
+        <div class="est-pill" id="trayOut">Recommended: 2 Full Trays + Sides</div>
+        <a class="call-btn" href="tel:+19063375500">Call (906) 337-5500 to Reserve</a>
+      </div>
+    </div>
+
+    <div class="audit">
+      <h3>What This $50 Mobile Upgrade Fixes on Your Current Site</h3>
+      <ul><li>Fixes your blank/JS-only homepage metadata (currently search crawlers only see &#x27;Home | CAFE ROSETTA&#x27; with zero visible menu text or hours!).</li><li>Updates outdated &#x27;copyright 2020&#x27; footer and loads instantly on mobile even over spotty rural/Upper Peninsula cell signal.</li><li>Adds a clean tap-to-browse Coffee, Bakery &amp; Lunch menu + Catering / Bakery Pre-Order Estimator.</li></ul>
+    </div>
+  </main>
+
+  <div class="sticky">
+    <a href="tel:+19063375500">Tap to Call Cafe Rosetta: (906) 337-5500</a>
+  </div>
+
+<script>
+  document.querySelectorAll('#tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const idx = btn.dataset.cat;
+      document.querySelectorAll('.panel').forEach(p => p.style.display = p.dataset.panel === idx ? 'block' : 'none');
+    });
+  });
+  const g = document.getElementById('guests');
+  function upG() {
+    const n = +g.value;
+    document.getElementById('gLbl').textContent = n + ' guests';
+    const trays = Math.max(1, Math.ceil(n / 15));
+    document.getElementById('trayOut').textContent = `Recommended: ${trays} Full Party ${trays === 1 ? 'Tray' : 'Trays'} + Fresh Sides`;
+  }
+  g.addEventListener('input', upG);
+  upG();
+</script>
+</body>
+</html>

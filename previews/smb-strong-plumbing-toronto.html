@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Strong Plumbing Inc. — Modern Mobile Redesign Preview</title>
+<style>
+  :root {
+    --accent: #1d4ed8;
+    --accent-dark: #1e40af;
+    --hero: #0f172a;
+    --bg: #f8fafc;
+    --ink: #0f172a;
+    --muted: #475569;
+    --border: #e2e8f0;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 72px; }
+  .preview-ribbon { background: #ecfdf5; color: #065f46; border-bottom: 1px solid #a7f3d0; padding: 9px 16px; text-align: center; font-size: 13px; font-weight: 600; }
+  header { background: var(--hero); color: #fff; padding: 18px 24px 48px; }
+  .nav { max-width: 1020px; margin: 0 auto 32px; display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; }
+  .logo { font-weight: 800; font-size: 19px; letter-spacing: -0.02em; }
+  .call-pill { background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 10px 18px; border-radius: 999px; font-size: 14px; display: inline-flex; align-items: center; gap: 6px; }
+  .call-pill:hover { background: var(--accent-dark); }
+  .hero-inner { max-width: 1020px; margin: 0 auto; display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 28px; align-items: center; }
+  @media (max-width: 800px) { .hero-inner { grid-template-columns: 1fr; } }
+  .trust-badge { display: inline-block; background: rgba(255,255,255,0.12); border: 1px solid rgba(255,255,255,0.22); color: #f8fafc; padding: 5px 12px; border-radius: 999px; font-size: 12px; font-weight: 600; margin-bottom: 14px; }
+  h1 { margin: 0 0 12px; font-size: 34px; line-height: 1.15; letter-spacing: -0.02em; }
+  .hero-sub { color: #cbd5e1; font-size: 15.5px; margin: 0 0 22px; }
+  .hero-meta { font-size: 13px; color: #94a3b8; display: flex; flex-direction: column; gap: 6px; }
+  .quote-card { background: #fff; color: var(--ink); border-radius: 16px; padding: 22px; box-shadow: 0 18px 40px rgba(0,0,0,0.28); }
+  .quote-card h2 { margin: 0 0 4px; font-size: 18px; }
+  .quote-card p { margin: 0 0 14px; font-size: 13px; color: var(--muted); }
+  label { display: block; font-size: 12px; font-weight: 700; margin-bottom: 5px; color: var(--ink); }
+  select, input[type="range"] { width: 100%; margin-bottom: 12px; }
+  select { padding: 10px; border: 1px solid var(--border); border-radius: 9px; font-size: 14px; background: #fff; }
+  .est-box { background: #f1f5f9; border: 1px solid var(--border); border-radius: 10px; padding: 14px; text-align: center; margin: 10px 0 14px; }
+  .est-k { font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); font-weight: 700; }
+  .est-v { font-size: 28px; font-weight: 800; color: var(--accent); margin: 2px 0; }
+  .btn-cta { display: block; width: 100%; text-align: center; background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 12px; border-radius: 10px; font-size: 15px; }
+  .btn-cta:hover { background: var(--accent-dark); }
+  main { max-width: 1020px; margin: 36px auto; padding: 0 20px; }
+  .sec-title { font-size: 22px; margin: 0 0 16px; letter-spacing: -0.02em; }
+  .svc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; margin-bottom: 32px; }
+  @media (max-width: 680px) { .svc-grid { grid-template-columns: 1fr; } }
+  .svc-card { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; }
+  .svc-title { font-weight: 700; font-size: 16px; margin-bottom: 6px; }
+  .svc-desc { font-size: 13.5px; color: var(--muted); margin: 0 0 10px; }
+  .svc-range { font-size: 12.5px; font-weight: 700; color: var(--accent); }
+  .audit-card { background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid var(--accent); border-radius: 12px; padding: 20px; }
+  .audit-card h3 { margin: 0 0 10px; font-size: 16px; }
+  .audit-card ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+  .audit-card li { margin-bottom: 6px; }
+  .mobile-bar { position: fixed; bottom: 0; left: 0; right: 0; background: var(--hero); padding: 10px 16px; display: flex; justify-content: center; box-shadow: 0 -4px 16px rgba(0,0,0,0.18); }
+  .mobile-bar a { background: var(--accent); color: #fff; text-decoration: none; font-weight: 800; padding: 11px 28px; border-radius: 999px; font-size: 15px; }
+</style>
+</head>
+<body>
+  <div class="preview-ribbon">Custom Mobile-First Redesign Concept for Strong Plumbing Inc. · Ready to Launch in 24 Hours ($95)</div>
+  <header>
+    <div class="nav">
+      <div class="logo">Strong Plumbing Inc.</div>
+      <a class="call-pill" href="tel:+14162584068">Call Now: (416) 258-4068</a>
+    </div>
+    <div class="hero-inner">
+      <div>
+        <span class="trust-badge">GTA Licensed &amp; Insured · Upfront Estimate</span>
+        <h1>Licensed &amp; Insured Plumbing &amp; Drain Specialists in Greater Toronto</h1>
+        <p class="hero-sub">Clean, fast-loading mobile experience designed so local customers can check pricing and call you in one tap—without squinting or bouncing to competitors.</p>
+        <div class="hero-meta">
+          <div><strong>Service Area:</strong> 18 King St East Suite #1400, Toronto, ON M5C 1C4</div>
+          <div><strong>Availability:</strong> Serving Greater Toronto Area · Licensed &amp; Insured Plumbers</div>
+        </div>
+      </div>
+
+      <div class="quote-card">
+        <h2>Instant Ballpark Quote</h2>
+        <p>Select your service to see a fast estimate before calling.</p>
+        <label for="svcSel">Service Needed</label>
+        <select id="svcSel"><option value="0" data-lo="165" data-hi="295">Drain Unclogging &amp; Hydro-Jetting ($165–$295)</option><option value="1" data-lo="195" data-hi="325">Video Camera Drain Inspection ($195–$325)</option><option value="2" data-lo="1800" data-hi="2800">Back-Water Valve Installation ($1,800–$2,800)</option><option value="3" data-lo="145" data-hi="260">Toilet, Faucet &amp; Pipe Repair ($145–$260)</option></select>
+
+        <label for="urgSel">Timing / Priority</label>
+        <select id="urgSel">
+          <option value="1">Standard Scheduled Visit</option>
+          <option value="1.2">Same-Day / Priority Dispatch</option>
+        </select>
+
+        <div class="est-box">
+          <div class="est-k">Estimated Range</div>
+          <div class="est-v" id="estOut">$75 – $110</div>
+          <div style="font-size:11.5px;color:var(--muted);">Final quote confirmed upfront before work begins</div>
+        </div>
+        <a class="btn-cta" href="tel:+14162584068">Tap to Call (416) 258-4068</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <h2 class="sec-title">Core Local Services</h2>
+    <div class="svc-grid">
+        <div class="svc-card">
+          <div class="svc-title">Drain Unclogging &amp; Hydro-Jetting</div>
+          <p class="svc-desc">Fast clearing for kitchen, bath, and main sewer drains.</p>
+          <div class="svc-range">Typical range: $165 – $295</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-title">Video Camera Drain Inspection</div>
+          <p class="svc-desc">HD pipe diagnostics before digging or buying a home.</p>
+          <div class="svc-range">Typical range: $195 – $325</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-title">Back-Water Valve Installation</div>
+          <p class="svc-desc">Protect Toronto basements from sewer backups (rebate-ready).</p>
+          <div class="svc-range">Typical range: $1,800 – $2,800</div>
+        </div>
+        <div class="svc-card">
+          <div class="svc-title">Toilet, Faucet &amp; Pipe Repair</div>
+          <p class="svc-desc">Clean, code-compliant residential repairs &amp; replacements.</p>
+          <div class="svc-range">Typical range: $145 – $260</div>
+        </div></div>
+
+    <div class="audit-card">
+      <h3>What This $95 Upgrade Fixes on Your Current Site</h3>
+      <ul><li>Fixes visible navigation typos (&#x27;Plumber Insurred &amp; Licenced&#x27; -&gt; &#x27;Licensed &amp; Insured&#x27;) &amp; raw URL slug (&#x27;drain-and-plumbing-services&#x27;) in the top menu.</li><li>Updates 10-year-old &#x27;Copyright 2016&#x27; footer and replaces heavy Wix boilerplate with a lightning-fast mobile layout.</li><li>Adds an interactive GTA Plumbing &amp; Back-Water Valve Estimate Calculator + sticky 1-tap call bar.</li></ul>
+    </div>
+  </main>
+
+  <div class="mobile-bar">
+    <a href="tel:+14162584068">Tap to Call Strong Plumbing Inc.: (416) 258-4068</a>
+  </div>
+
+<script>
+  const svc = document.getElementById('svcSel');
+  const urg = document.getElementById('urgSel');
+  const out = document.getElementById('estOut');
+  function calc() {
+    const opt = svc.options[svc.selectedIndex];
+    const m = parseFloat(urg.value);
+    const lo = Math.round(parseFloat(opt.dataset.lo) * m);
+    const hi = Math.round(parseFloat(opt.dataset.hi) * m);
+    out.textContent = '$' + lo.toLocaleString() + ' – $' + hi.toLocaleString();
+  }
+  svc.addEventListener('change', calc);
+  urg.addEventListener('change', calc);
+  calc();
+</script>
+</body>
+</html>

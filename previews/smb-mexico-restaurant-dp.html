@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mexico Restaurant — Mobile-First Menu & Ordering Preview</title>
+<style>
+  :root {
+    --accent: #c2410c;
+    --accent-soft: #fff7ed;
+    --hero: #27160f;
+    --bg: #faf8f5;
+    --ink: #1c1917;
+    --muted: #57534e;
+    --border: #e7e5e4;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif; background: var(--bg); color: var(--ink); line-height: 1.55; padding-bottom: 76px; }
+  .ribbon { background: #fef3c7; color: #92400e; border-bottom: 1px solid #fde68a; padding: 9px 16px; text-align: center; font-size: 13px; font-weight: 600; }
+  header { background: var(--hero); color: #fff; padding: 24px 20px 38px; }
+  .hero { max-width: 920px; margin: 0 auto; }
+  .top-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap; margin-bottom: 22px; }
+  .brand { font-family: Georgia, "Times New Roman", serif; font-size: 24px; font-weight: 700; }
+  .call-btn { background: var(--accent); color: #fff; text-decoration: none; padding: 10px 18px; border-radius: 999px; font-weight: 700; font-size: 14px; }
+  h1 { font-family: Georgia, "Times New Roman", serif; font-size: 32px; margin: 0 0 8px; line-height: 1.2; }
+  .sub { color: #d6d3d1; font-size: 15px; margin: 0 0 18px; max-width: 680px; }
+  .info-strip { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; background: rgba(255,255,255,0.08); border: 1px solid rgba(255,255,255,0.14); border-radius: 12px; padding: 14px; font-size: 13px; }
+  @media (max-width: 700px) { .info-strip { grid-template-columns: 1fr; } }
+  .info-strip strong { display: block; color: #fde68a; font-size: 11px; text-transform: uppercase; letter-spacing: 0.05em; margin-bottom: 2px; }
+  main { max-width: 920px; margin: 28px auto; padding: 0 20px; }
+  .tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px; }
+  .tab-btn { border: 1px solid var(--border); background: #fff; color: var(--muted); padding: 9px 16px; border-radius: 999px; font-weight: 700; font-size: 13.5px; cursor: pointer; }
+  .tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+  .menu-card { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 24px; box-shadow: 0 4px 18px rgba(28,25,23,0.04); }
+  .dish { display: flex; justify-content: space-between; align-items: flex-start; gap: 16px; padding: 14px 0; border-bottom: 1px solid var(--border); }
+  .dish:last-child { border-bottom: none; }
+  .dish-name { font-weight: 700; font-size: 16px; margin-bottom: 3px; }
+  .dish-desc { font-size: 13.5px; color: var(--muted); }
+  .dish-tag { flex-shrink: 0; background: var(--accent-soft); color: var(--accent); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .catering-box { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 20px; margin-bottom: 24px; }
+  .catering-box h2 { margin: 0 0 6px; font-size: 18px; }
+  .catering-row { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px; margin-top: 12px; }
+  input[type="range"] { width: 100%; accent-color: var(--accent); margin: 8px 0; }
+  .est-pill { background: var(--accent-soft); color: var(--accent); padding: 10px 16px; border-radius: 10px; font-weight: 800; font-size: 16px; }
+  .audit { background: #fff; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 12px; padding: 18px; }
+  .audit h3 { margin: 0 0 8px; font-size: 15.5px; }
+  .audit ul { margin: 0; padding-left: 18px; font-size: 13.5px; color: var(--muted); }
+  .audit li { margin-bottom: 5px; }
+  .sticky { position: fixed; bottom: 0; left: 0; right: 0; background: var(--hero); padding: 10px 16px; display: flex; justify-content: center; gap: 10px; }
+  .sticky a { background: var(--accent); color: #fff; text-decoration: none; font-weight: 700; padding: 11px 24px; border-radius: 999px; font-size: 14.5px; }
+</style>
+</head>
+<body>
+  <div class="ribbon">Mobile-First Website &amp; Menu Redesign Concept for Mexico Restaurant · Ready in 24 Hours ($50)</div>
+  <header>
+    <div class="hero">
+      <div class="top-row">
+        <div class="brand">Mexico Restaurant</div>
+        <a class="call-btn" href="tel:+18472961611">Call: 847-296-1611</a>
+      </div>
+      <h1>Authentic Homemade Jalisco-Style Mexican Cuisine in Downtown Des Plaines</h1>
+      <p class="sub">Indoor Dining · Outdoor Patio · Private Party Room · Taquizas Catering</p>
+      <div class="info-strip">
+        <div><strong>Location</strong>694 Lee St, Des Plaines, IL 60016 (Corner of Prairie Ave &amp; Lee St)</div>
+        <div><strong>Hours</strong>Mon–Thu 10:30a–8p · Fri 10:30a–9p · Sat 9a–9p · Sun 9a–8p</div>
+        <div><strong>Direct Phone</strong>847-296-1611</div>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="tabs" id="tabs"><button type="button" class="tab-btn active" data-cat="0">House Specialties</button><button type="button" class="tab-btn" data-cat="1">Tacos &amp; Enchiladas</button><button type="button" class="tab-btn" data-cat="2">Taquizas &amp; Catering</button></div>
+    <div class="menu-card"><div class="panel" data-panel="0" style="display:block">
+            <div class="dish">
+              <div>
+                <div class="dish-name">Birria Al Estilo Jalisco</div>
+                <div class="dish-desc">Traditional slow-simmered Jalisco-style goat birria served with homemade corn tortillas.</div>
+              </div>
+              <span class="dish-tag">House Signature</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Authentic Menudo</div>
+                <div class="dish-desc">Rich homemade tripe soup crafted from our family recipe.</div>
+              </div>
+              <span class="dish-tag">Weekend Favorite</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Homemade Chicken Soup</div>
+                <div class="dish-desc">Known around Des Plaines as the best comforting caldo de pollo.</div>
+              </div>
+              <span class="dish-tag">Fresh Daily</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Carnitas Plate</div>
+                <div class="dish-desc">Tender slow-cooked pork carnitas with fresh salsa &amp; warm tortillas.</div>
+              </div>
+              <span class="dish-tag">Popular</span>
+            </div></div><div class="panel" data-panel="1" style="display:none">
+            <div class="dish">
+              <div>
+                <div class="dish-name">Handmade Corn Tortilla Tacos</div>
+                <div class="dish-desc">Choice of carne asada, al pastor, carnitas, or birria with cilantro &amp; onion.</div>
+              </div>
+              <span class="dish-tag">Made Fresh</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Traditional Enchiladas</div>
+                <div class="dish-desc">Rolled corn tortillas smothered in house red or green salsa &amp; melted cheese.</div>
+              </div>
+              <span class="dish-tag">Classic</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Carry-Out Family Packs</div>
+                <div class="dish-desc">Easy hot takeout ready when you call ahead to 847-296-1611.</div>
+              </div>
+              <span class="dish-tag">To-Go</span>
+            </div></div><div class="panel" data-panel="2" style="display:none">
+            <div class="dish">
+              <div>
+                <div class="dish-name">Taquizas On-Site Catering</div>
+                <div class="dish-desc">Freshly prepared taco bars for birthdays, graduations &amp; office events.</div>
+              </div>
+              <span class="dish-tag">Custom Quote</span>
+            </div>
+            <div class="dish">
+              <div>
+                <div class="dish-name">Private Party Room</div>
+                <div class="dish-desc">Reserve our Downtown Des Plaines dining space for family celebrations.</div>
+              </div>
+              <span class="dish-tag">Call to Book</span>
+            </div></div></div>
+
+    <div class="catering-box">
+      <h2>Quick Party / Catering Tray Planner</h2>
+      <div style="font-size:13.5px;color:var(--muted);">Planning a family gathering or office lunch? Slide guest count for an instant serving recommendation:</div>
+      <div style="display:flex;justify-content:space-between;font-weight:700;font-size:13.5px;margin-top:12px;">
+        <span>Estimated Guests</span><span id="gLbl" style="color:var(--accent);">25 guests</span>
+      </div>
+      <input type="range" id="guests" min="10" max="120" step="5" value="25">
+      <div class="catering-row">
+        <div class="est-pill" id="trayOut">Recommended: 2 Full Trays + Sides</div>
+        <a class="call-btn" href="tel:+18472961611">Call 847-296-1611 to Reserve</a>
+      </div>
+    </div>
+
+    <div class="audit">
+      <h3>What This $50 Mobile Upgrade Fixes on Your Current Site</h3>
+      <ul><li>Fixes duplicated page title (&#x27;Mexico Restaurant – Mexico Restaurant&#x27;) &amp; duplicated &#x27;Menu Menu&#x27; navigation bar.</li><li>Removes leftover &#x27;(999) 999-9999&#x27; placeholder phone text &amp; outdated &#x27;Copyright 2020&#x27; footer.</li><li>Replaces the clunky 8-slide carousel with a fast mobile-first menu showcasing your Jalisco Birria, hours, and Taquizas Catering estimator.</li></ul>
+    </div>
+  </main>
+
+  <div class="sticky">
+    <a href="tel:+18472961611">Tap to Call Mexico Restaurant: 847-296-1611</a>
+  </div>
+
+<script>
+  document.querySelectorAll('#tabs .tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      document.querySelectorAll('#tabs .tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      const idx = btn.dataset.cat;
+      document.querySelectorAll('.panel').forEach(p => p.style.display = p.dataset.panel === idx ? 'block' : 'none');
+    });
+  });
+  const g = document.getElementById('guests');
+  function upG() {
+    const n = +g.value;
+    document.getElementById('gLbl').textContent = n + ' guests';
+    const trays = Math.max(1, Math.ceil(n / 15));
+    document.getElementById('trayOut').textContent = `Recommended: ${trays} Full Party ${trays === 1 ? 'Tray' : 'Trays'} + Fresh Sides`;
+  }
+  g.addEventListener('input', upG);
+  upG();
+</script>
+</body>
+</html>
