@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>GlobalSponsorHub — Multi-Currency Employer & Agency Pack Calculator</title>
+<style>
+  :root {
+    --bg: #f3f5f8;
+    --card: #ffffff;
+    --border: #e2e8f0;
+    --navy: #0b1533;
+    --teal: #0d9488;
+    --coral: #f97316;
+    --muted: #4b5563;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: var(--bg);
+    color: var(--navy);
+    line-height: 1.5;
+  }
+  .bar {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { font-weight: 800; font-size: 16px; display: flex; align-items: center; gap: 8px; }
+  .brand-pill { background: var(--navy); color: #22d3ee; padding: 3px 8px; border-radius: 6px; font-size: 12px; }
+  .badge-coral { background: #fff7ed; color: var(--coral); border: 1px solid #fed7aa; padding: 4px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; }
+  .wrap { max-width: 980px; margin: 28px auto 60px; padding: 0 20px; }
+  .head { text-align: center; max-width: 680px; margin: 0 auto 24px; }
+  .head h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: -0.02em; }
+  .head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .controls-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 18px;
+  }
+  .seg {
+    display: inline-flex;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 3px;
+  }
+  .seg button {
+    border: none;
+    background: transparent;
+    padding: 7px 14px;
+    border-radius: 7px;
+    font-weight: 700;
+    font-size: 13px;
+    color: var(--muted);
+    cursor: pointer;
+  }
+  .seg button.active { background: var(--navy); color: #fff; }
+  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 16px rgba(11,21,51,0.04);
+  }
+  .row { margin-bottom: 18px; }
+  .row-top { display: flex; justify-content: space-between; font-size: 13.5px; font-weight: 700; margin-bottom: 6px; }
+  .val { color: var(--coral); }
+  input[type="range"] { width: 100%; accent-color: var(--navy); }
+  .check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    margin-bottom: 10px;
+    cursor: pointer;
+    font-size: 13.5px;
+  }
+  .check input { width: 16px; height: 16px; accent-color: var(--navy); }
+  .price-card {
+    border: 2px solid var(--coral);
+    background: #fff;
+    border-radius: 14px;
+    padding: 22px;
+    margin-bottom: 16px;
+  }
+  .price-k { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--coral); }
+  .price-big { font-size: 38px; font-weight: 800; margin: 4px 0; }
+  .save-pill {
+    display: inline-block;
+    background: #ecfdf5;
+    color: #047857;
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-top: 6px;
+  }
+  .cta {
+    display: block;
+    width: 100%;
+    text-align: center;
+    margin-top: 14px;
+    background: var(--navy);
+    color: #fff;
+    padding: 12px;
+    border-radius: 10px;
+    font-weight: 700;
+    text-decoration: none;
+    font-size: 14px;
+  }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  td { padding: 8px 0; border-bottom: 1px solid var(--border); color: var(--muted); }
+  td:last-child { text-align: right; color: var(--navy); font-weight: 700; }
+  .fix-banner {
+    margin-top: 16px;
+    background: #f0fdfa;
+    border: 1px solid #99f6e4;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: #115e59;
+  }
+  code { background: rgba(11,21,51,0.08); padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+</style>
+</head>
+<body>
+  <div class="bar">
+    <div class="brand"><span class="brand-pill">GSH</span> GlobalSponsorHub <span style="color:var(--muted);font-weight:400;">/pricing interactive preview</span></div>
+    <span class="badge-coral">Fixes stale plan=one-free-role CTA links</span>
+  </div>
+
+  <div class="wrap">
+    <div class="head">
+      <h1>Visa-Sponsored Hiring Cost &amp; Pack Calculator</h1>
+      <p>Instant GBP / USD / EUR conversion + automatic 5-role &amp; 10-role pack recommendation—so international employers &amp; agencies see exact savings before signing up.</p>
+    </div>
+
+    <div class="controls-bar">
+      <div class="seg" id="buyerSeg">
+        <button type="button" class="active" data-b="employer">Direct Employer</button>
+        <button type="button" data-b="agency">Recruitment Agency</button>
+      </div>
+      <div class="seg" id="currSeg">
+        <button type="button" class="active" data-c="GBP">GBP (£)</button>
+        <button type="button" data-c="USD">USD (~$)</button>
+        <button type="button" data-c="EUR">EUR (~€)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <div class="row-top"><span>Sponsored roles to hire (next 12 months)</span><span class="val" id="rolesLbl">3 roles</span></div>
+          <input type="range" id="roles" min="1" max="15" step="1" value="3">
+        </div>
+
+        <label class="check">
+          <input type="checkbox" id="isFirst" checked>
+          <span><strong>First role on GlobalSponsorHub</strong> (Half-price £49 vs £99)</span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="isFeatured">
+          <span>Upgrade to <strong>Featured placement</strong> (£199/role instead of £99)</span>
+        </label>
+
+        <label class="check">
+          <input type="checkbox" id="addPool">
+          <span>Add <strong>30-day Talent Pool Pass</strong> (+£149 one-off, no auto-renewal)</span>
+        </label>
+
+        <div class="fix-banner">
+          <strong>Launch-day fixes bundled for $50:</strong><br>
+          1) Replace stale <code>plan=one-free-role</code> query params on homepage &amp; footer CTAs with clean <code>plan=first-role-49</code> routing.<br>
+          2) Guard logged-out <code>GET /api/v1/auth/session &rarr; 401</code> console error.<br>
+          3) Drop in this multi-currency Employer/Agency pack calculator on <code>/pricing</code>.
+        </div>
+      </div>
+
+      <div>
+        <div class="price-card">
+          <div class="price-k" id="recTitle">Best Value: Standard + Half-Price First Role</div>
+          <div class="price-big" id="grandTotal">£247</div>
+          <div style="font-size:13px;color:var(--muted);" id="perRoleSub">£82.33 / role · No VAT added · No auto-renewal</div>
+          <div class="save-pill" id="savePill">You save £50 vs standard single listings</div>
+          <a class="cta" href="javascript:void(0)" id="ctaBtn">Continue with £49 First-Role Offer &rarr;</a>
+        </div>
+
+        <div class="card">
+          <table>
+            <tr><td>Recommended Bundle</td><td id="tBundle">1× First Role + 2× Standard</td></tr>
+            <tr><td>Listings Subtotal</td><td id="tList">£247</td></tr>
+            <tr><td>Talent Pool Pass (30d)</td><td id="tPool">£0</td></tr>
+            <tr><td>Converted Estimate (No VAT)</td><td id="tTotal">£247</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const rates = { GBP: { s: '£', r: 1 }, USD: { s: '$', r: 1.27 }, EUR: { s: '€', r: 1.19 } };
+  let buyer = 'employer', curr = 'GBP';
+  const el = id => document.getElementById(id);
+
+  function fmt(gbp) {
+    const { s, r } = rates[curr];
+    const v = gbp * r;
+    return s + (Number.isInteger(v) ? v.toLocaleString() : Math.round(v).toLocaleString());
+  }
+
+  function calc() {
+    const n = +el('roles').value;
+    const isFirst = el('isFirst').checked;
+    const isFeatured = el('isFeatured').checked;
+    const addPool = el('addPool').checked;
+
+    el('rolesLbl').textContent = n + (n === 1 ? ' role' : ' roles');
+
+    const baseSingle = n * (isFeatured ? 199 : 99);
+    let listGbp = 0;
+    let bundleName = '';
+
+    if (buyer === 'agency' && !isFeatured && n >= 5) {
+      if (n >= 10) {
+        const packs10 = Math.floor(n / 10);
+        const rem = n % 10;
+        listGbp = packs10 * 699 + (rem >= 5 ? 399 + (rem - 5) * 99 : rem * 99);
+        bundleName = `${packs10}× 10-Role Pack` + (rem ? ` + ${rem} extra` : '');
+      } else {
+        const rem = n - 5;
+        listGbp = 399 + rem * 99;
+        bundleName = `1× 5-Role Pack (£399)` + (rem ? ` + ${rem}× Standard` : '');
+      }
+      el('recTitle').textContent = 'Best Value: Agency Multi-Role Pack (Valid 12 Months)';
+    } else if (isFeatured) {
+      listGbp = n * 199;
+      bundleName = `${n}× Featured Role (£199)`;
+      el('recTitle').textContent = 'Featured Visibility Plan';
+    } else {
+      listGbp = isFirst ? (49 + Math.max(0, n - 1) * 99) : n * 99;
+      bundleName = isFirst ? (`1× First Role (£49)` + (n > 1 ? ` + ${n - 1}× Standard` : '')) : `${n}× Standard Role (£99)`;
+      el('recTitle').textContent = isFirst ? 'Best Value: Half-Price First Role (£49)' : 'Standard Pay-Per-Role';
+    }
+
+    const poolGbp = addPool ? 149 : 0;
+    const totalGbp = listGbp + poolGbp;
+    const savedGbp = Math.max(0, baseSingle - listGbp);
+
+    el('grandTotal').textContent = fmt(totalGbp);
+    el('perRoleSub').textContent = `${fmt(listGbp / n)} / role · 30-day listings · No VAT · No auto-renewal`;
+    el('savePill').style.display = savedGbp > 0 ? 'inline-block' : 'none';
+    el('savePill').textContent = `You save ${fmt(savedGbp)} vs standard £99 single listings`;
+    el('tBundle').textContent = bundleName;
+    el('tList').textContent = fmt(listGbp);
+    el('tPool').textContent = fmt(poolGbp);
+    el('tTotal').textContent = fmt(totalGbp) + (curr !== 'GBP' ? ` (billed £${totalGbp})` : '');
+    el('ctaBtn').textContent = buyer === 'agency' && n >= 5 && !isFeatured
+      ? `Start with Agency Pack (${fmt(totalGbp)}) →`
+      : `Post ${n === 1 && isFirst ? 'First Role at £49' : n + ' Sponsored Roles'} →`;
+  }
+
+  document.querySelectorAll('#buyerSeg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#buyerSeg button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); buyer = b.dataset.b; calc();
+  }));
+  document.querySelectorAll('#currSeg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#currSeg button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); curr = b.dataset.c; calc();
+  }));
+  ['roles','isFirst','isFeatured','addPool'].forEach(i => el(i).addEventListener('input', calc));
+  calc();
+</script>
+</body>
+</html>

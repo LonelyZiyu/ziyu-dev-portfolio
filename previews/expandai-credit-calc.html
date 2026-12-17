@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Expand.ai — Unified Credit & Concurrency Spend Simulator + /pricing Fix Preview</title>
+<style>
+  :root {
+    --bg: #0b0b0b;
+    --card: #151515;
+    --card-2: #1c1c1c;
+    --border: #2a2a2a;
+    --coral: #ff6b4a;
+    --coral-hover: #f95a37;
+    --ink: #f5f5f5;
+    --muted: #9a9a9a;
+    --green: #34d399;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+    background: var(--bg);
+    background-image: repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.015) 0px,
+      rgba(255,255,255,0.015) 1px,
+      transparent 1px,
+      transparent 4px
+    );
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .nav {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 28px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(11,11,11,0.92);
+    flex-wrap: wrap;
+    gap: 12px;
+  }
+  .logo {
+    font-weight: 800;
+    font-size: 17px;
+    letter-spacing: -0.02em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .logo-dot {
+    width: 10px; height: 10px; border-radius: 3px; background: var(--coral); display: inline-block;
+  }
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+  }
+  .cta-fixed {
+    background: var(--coral);
+    color: #0b0b0b;
+    font-weight: 700;
+    font-size: 13px;
+    padding: 8px 16px;
+    border-radius: 999px;
+    text-decoration: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .cta-fixed:hover { background: var(--coral-hover); }
+  .pill-tag {
+    font-family: var(--mono);
+    font-size: 11px;
+    color: var(--green);
+    background: rgba(52,211,153,0.1);
+    border: 1px solid rgba(52,211,153,0.3);
+    padding: 4px 10px;
+    border-radius: 999px;
+  }
+  .wrap {
+    max-width: 1060px;
+    margin: 30px auto 64px;
+    padding: 0 22px;
+  }
+  h1 {
+    font-size: 32px;
+    letter-spacing: -0.03em;
+    margin: 0 0 8px;
+  }
+  .sub {
+    color: var(--muted);
+    font-size: 15px;
+    margin: 0 0 24px;
+    max-width: 740px;
+  }
+  .presets {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .preset-btn {
+    background: var(--card);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 7px 14px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+  }
+  .preset-btn.active {
+    background: rgba(255,107,74,0.14);
+    color: var(--coral);
+    border-color: var(--coral);
+  }
+  .grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+    gap: 20px;
+    align-items: start;
+  }
+  @media (max-width: 820px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .card h2 {
+    margin: 0 0 16px;
+    font-size: 13px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--muted);
+  }
+  .row { margin-bottom: 16px; }
+  .row-head {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin-bottom: 6px;
+  }
+  .row-val {
+    font-family: var(--mono);
+    color: var(--coral);
+    font-weight: 700;
+  }
+  input[type="range"] {
+    width: 100%;
+    accent-color: var(--coral);
+  }
+  .total-box {
+    background: linear-gradient(180deg, #1b1514 0%, #141414 100%);
+    border: 1px solid var(--coral);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .total-k {
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: var(--coral);
+    font-weight: 700;
+  }
+  .total-num {
+    font-size: 40px;
+    font-weight: 800;
+    letter-spacing: -0.03em;
+    margin: 4px 0;
+  }
+  .total-meta {
+    font-size: 13px;
+    color: var(--muted);
+  }
+  .tier-chip {
+    margin-top: 12px;
+    display: inline-block;
+    font-family: var(--mono);
+    font-size: 12px;
+    background: rgba(255,255,255,0.06);
+    border: 1px solid var(--border);
+    padding: 6px 10px;
+    border-radius: 8px;
+    color: var(--ink);
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  td {
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border);
+    color: var(--muted);
+  }
+  td:last-child {
+    text-align: right;
+    font-family: var(--mono);
+    color: var(--ink);
+    font-weight: 600;
+  }
+  .fix-card {
+    margin-top: 16px;
+    background: rgba(52,211,153,0.06);
+    border: 1px solid rgba(52,211,153,0.28);
+    border-radius: 12px;
+    padding: 14px 16px;
+    font-size: 12.5px;
+    color: #d1fae5;
+  }
+  .fix-card strong { color: var(--green); }
+  code {
+    font-family: var(--mono);
+    font-size: 12px;
+    background: rgba(255,255,255,0.08);
+    padding: 1px 5px;
+    border-radius: 4px;
+  }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="logo"><span class="logo-dot"></span> expand.ai <span style="color:var(--muted);font-weight:400;font-size:13px;">/pricing upgrade preview</span></div>
+    <div class="nav-right">
+      <span class="pill-tag">Fixed: Zero stuck spinner · Zero 401 org fetch</span>
+      <a class="cta-fixed" href="javascript:void(0)">Try API for free &rarr;</a>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <h1>Unified Credit &amp; Concurrency Spend Estimator</h1>
+    <p class="sub">Combines prepaid Expand credits (<code>$1 / 1,000 credits</code> across Fetch, Search, Docs/OCR, YouTube &amp; Audio) with unlocked Concurrency Tiers and optional Provisioned Browsers (<code>$1/browser/mo</code>)—matched 1:1 to Expand's dark UI.</p>
+
+    <div class="presets" id="presets">
+      <button type="button" class="preset-btn active" data-p="free">Free Starter (10K credits)</button>
+      <button type="button" class="preset-btn" data-p="agent">Research Agent ($50/mo · Tier 2)</button>
+      <button type="button" class="preset-btn" data-p="scale">Production Pipeline ($250+/mo)</button>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <h2>1. Monthly API Workload</h2>
+
+        <div class="row">
+          <div class="row-head"><span>Fetch / Crawl / Highlights pages (1 cr/pg)</span><span class="row-val" id="lFetch">8,000</span></div>
+          <input type="range" id="fetchPg" min="0" max="200000" step="2000" value="8000">
+        </div>
+
+        <div class="row">
+          <div class="row-head"><span>Web Search calls (1.5 cr/call)</span><span class="row-val" id="lSearch">2,000</span></div>
+          <input type="range" id="searchCalls" min="0" max="100000" step="1000" value="2000">
+        </div>
+
+        <div class="row">
+          <div class="row-head"><span>Scanned PDF / OCR pages (6 cr/pg)</span><span class="row-val" id="lOcr">500</span></div>
+          <input type="range" id="ocrPg" min="0" max="20000" step="250" value="500">
+        </div>
+
+        <div class="row">
+          <div class="row-head"><span>Audio transcription minutes (10 cr/min)</span><span class="row-val" id="lAudio">120 min</span></div>
+          <input type="range" id="audioMin" min="0" max="5000" step="60" value="120">
+        </div>
+
+        <div class="row" style="margin-bottom:0;">
+          <div class="row-head"><span>Provisioned Browsers ($1/browser/mo)</span><span class="row-val" id="lBrowsers">0 browsers</span></div>
+          <input type="range" id="browsers" min="0" max="200" step="5" value="0">
+        </div>
+      </div>
+
+      <div>
+        <div class="total-box">
+          <div class="total-k">Estimated Monthly Bill (After 10K Free Credits)</div>
+          <div class="total-num" id="netBill">$5.20</div>
+          <div class="total-meta" id="creditLine">15,200 total credits &rarr; 5,200 paid credits ($1 / 1K)</div>
+          <div class="tier-chip" id="tierBadge">Auto-Unlocked: Tier 0 · 2 concurrent · 7d storage</div>
+        </div>
+
+        <div class="card">
+          <h2>2. Credit &amp; Concurrency Breakdown</h2>
+          <table>
+            <tr><td>Fetch / Crawl / Highlights</td><td id="bFetch">8,000 cr</td></tr>
+            <tr><td>Web Search (1.5×)</td><td id="bSearch">3,000 cr</td></tr>
+            <tr><td>Scanned Docs / OCR (6×)</td><td id="bOcr">3,000 cr</td></tr>
+            <tr><td>Audio Transcription (10×)</td><td id="bAudio">1,200 cr</td></tr>
+            <tr><td>Free Starter Allowance</td><td style="color:var(--green);">-10,000 cr</td></tr>
+            <tr><td>Prepaid Credits Subtotal</td><td id="bCredUsd">$5.20</td></tr>
+            <tr><td>Provisioned Concurrency</td><td id="bBrowUsd">$0.00</td></tr>
+          </table>
+
+          <div class="fix-card">
+            <strong>Included in the $55 Launch Fix:</strong> (1) Fix the stuck white spinner on the logged-out navbar CTA (<code>Try API for free</code>), (2) Guard unauthenticated <code>/api/auth/organization/*</code> 401 console errors, (3) Fix the <code>"Jev for the web."</code> homepage typo + <code>/privacy</code> / <code>/terms</code> redirects, and (4) Ship this drop-in calculator on <code>/pricing</code>.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const el = id => document.getElementById(id);
+  const ids = ['fetchPg','searchCalls','ocrPg','audioMin','browsers'];
+
+  function getTier(spend) {
+    if (spend >= 1000) return 'Tier 5 · 100 concurrent · 60d storage';
+    if (spend >= 500)  return 'Tier 4 · 50 concurrent · 30d storage';
+    if (spend >= 200)  return 'Tier 3 · 20 concurrent · 14d storage';
+    if (spend >= 50)   return 'Tier 2 · 10 concurrent · 7d storage';
+    if (spend >= 10)   return 'Tier 1 · 5 concurrent · 7d storage';
+    return 'Tier 0 · 2 concurrent · 7d storage';
+  }
+
+  function update() {
+    const f = +el('fetchPg').value;
+    const s = +el('searchCalls').value;
+    const o = +el('ocrPg').value;
+    const a = +el('audioMin').value;
+    const br = +el('browsers').value;
+
+    el('lFetch').textContent = f.toLocaleString();
+    el('lSearch').textContent = s.toLocaleString();
+    el('lOcr').textContent = o.toLocaleString();
+    el('lAudio').textContent = a.toLocaleString() + ' min';
+    el('lBrowsers').textContent = br + ' browsers';
+
+    const cF = f * 1;
+    const cS = Math.round(s * 1.5);
+    const cO = o * 6;
+    const cA = a * 10;
+    const totalCr = cF + cS + cO + cA;
+    const paidCr = Math.max(0, totalCr - 10000);
+    const credUsd = paidCr / 1000;
+    const browUsd = br * 1;
+    const totalUsd = credUsd + browUsd;
+
+    el('bFetch').textContent = cF.toLocaleString() + ' cr';
+    el('bSearch').textContent = cS.toLocaleString() + ' cr';
+    el('bOcr').textContent = cO.toLocaleString() + ' cr';
+    el('bAudio').textContent = cA.toLocaleString() + ' cr';
+    el('bCredUsd').textContent = '$' + credUsd.toFixed(2);
+    el('bBrowUsd').textContent = '$' + browUsd.toFixed(2);
+    el('netBill').textContent = '$' + totalUsd.toFixed(2);
+    el('creditLine').textContent = `${totalCr.toLocaleString()} total credits → ${paidCr.toLocaleString()} paid credits ($1 / 1K)`;
+    el('tierBadge').textContent = 'Auto-Unlocked: ' + getTier(totalUsd);
+  }
+
+  ids.forEach(i => el(i).addEventListener('input', update));
+  const map = {
+    free:  { fetchPg: 6000, searchCalls: 1000, ocrPg: 250, audioMin: 60, browsers: 0 },
+    agent: { fetchPg: 30000, searchCalls: 10000, ocrPg: 1500, audioMin: 600, browsers: 10 },
+    scale: { fetchPg: 120000, searchCalls: 40000, ocrPg: 5000, audioMin: 1800, browsers: 50 }
+  };
+  document.querySelectorAll('#presets .preset-btn').forEach(b => {
+    b.addEventListener('click', () => {
+      document.querySelectorAll('#presets .preset-btn').forEach(x => x.classList.remove('active'));
+      b.classList.add('active');
+      Object.entries(map[b.dataset.p]).forEach(([k,v]) => el(k).value = v);
+      update();
+    });
+  });
+  update();
+</script>
+</body>
+</html>

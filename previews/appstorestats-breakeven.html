@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AppStoreStatistics — Accessible EUR/USD Plan & Lifetime Break-Even Calculator</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f8fafc;
+    --border: #e2e8f0;
+    --blue: #2563eb;
+    --ink: #0f172a;
+    --muted: #64748b;
+    --mint-bg: #dcfce7;
+    --mint-fg: #166534;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .nav {
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { font-weight: 700; font-size: 16px; }
+  .pill { background: var(--mint-bg); color: var(--mint-fg); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; }
+  .wrap { max-width: 1020px; margin: 28px auto 64px; padding: 0 20px; }
+  .head { display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 14px; margin-bottom: 22px; }
+  .head h1 { margin: 0 0 6px; font-size: 28px; letter-spacing: -0.02em; }
+  .head p { margin: 0; color: var(--muted); font-size: 14px; max-width: 620px; }
+  .seg { display: inline-flex; background: var(--surface); border: 1px solid var(--border); border-radius: 10px; padding: 3px; }
+  .seg button { border: none; background: transparent; padding: 6px 14px; border-radius: 7px; font-size: 13px; font-weight: 700; color: var(--muted); cursor: pointer; }
+  .seg button.active { background: var(--ink); color: #fff; }
+  .grid { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 20px; }
+  @media (max-width: 800px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+  }
+  .row { margin-bottom: 18px; }
+  .row-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .val { color: var(--blue); font-variant-numeric: tabular-nums; }
+  input[type="range"] { width: 100%; accent-color: var(--blue); }
+  .opt-card {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 12px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .opt-card.best {
+    border: 2px solid var(--blue);
+    box-shadow: 0 4px 16px rgba(37,99,235,0.08);
+  }
+  .opt-title { font-weight: 700; font-size: 15px; }
+  .opt-sub { font-size: 12.5px; color: var(--muted); }
+  .opt-price { text-align: right; font-variant-numeric: tabular-nums; }
+  .opt-num { font-size: 24px; font-weight: 800; }
+  .opt-mo { font-size: 12px; color: var(--muted); }
+  .best-tag { display: inline-block; background: var(--blue); color: #fff; font-size: 11px; font-weight: 700; padding: 2px 8px; border-radius: 999px; margin-left: 6px; }
+  .fix-box {
+    margin-top: 14px;
+    background: #fff;
+    border: 1px solid var(--border);
+    border-left: 4px solid var(--blue);
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: var(--muted);
+  }
+  .fix-box strong { color: var(--ink); }
+  code { background: #eef2ff; color: var(--blue); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+  <div class="nav">
+    <div class="brand">AppStoreStatistics <span style="font-weight:400;color:var(--muted);font-size:13px;">/pricing break-even &amp; a11y fix preview</span></div>
+    <span class="pill">Fixes blank aria-hidden prices + /contact 404</span>
+  </div>
+
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <h1>Pro vs. Pro Plus vs. Lifetime Break-Even Calculator</h1>
+        <p>Helps indie iOS developers instantly see whether <strong>Pro Yearly</strong>, <strong>Pro Plus (AI Agent)</strong>, or <strong>€99.99 Lifetime + AI Add-On</strong> wins over their planned horizon—with screen-reader-safe currency numerals.</p>
+      </div>
+      <div class="seg" id="currSeg">
+        <button type="button" class="active" data-c="EUR">EUR (€)</button>
+        <button type="button" data-c="USD">USD (~$)</button>
+        <button type="button" data-c="GBP">GBP (~£)</button>
+      </div>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <div class="row-top"><span>Planning horizon</span><span class="val" id="lMonths">18 months</span></div>
+          <input type="range" id="months" min="3" max="36" step="3" value="18">
+        </div>
+
+        <div class="row">
+          <div class="row-top"><span>ASO AI Agent credits needed / month</span><span class="val" id="lCred">1,000 credits/mo</span></div>
+          <input type="range" id="creds" min="0" max="5000" step="500" value="1000">
+        </div>
+
+        <div class="fix-box">
+          <strong>Included in the $50 Fix:</strong><br>
+          1) Add accessible <code>sr-only</code> numeric fallbacks to your animated pricing counters (currently <code>aria-hidden="true"</code> makes screen readers &amp; crawlers read blank <code>"€ per month"</code>).<br>
+          2) Fix nested <code>&lt;main&gt;&lt;main&gt;</code> landmark + route <code>/contact</code> &rarr; <code>/support</code> (currently 404).<br>
+          3) Embed this EUR/USD/GBP break-even calculator directly on <code>/pricing</code>.
+        </div>
+      </div>
+
+      <div>
+        <div class="opt-card" id="cPro">
+          <div>
+            <div class="opt-title">Pro Yearly + Pay-As-You-Go Credits <span class="best-tag" id="tPro" style="display:none;">LOWEST TOTAL</span></div>
+            <div class="opt-sub" id="sPro">€49.99/yr + credit packs (no AI Workspace lock-in)</div>
+          </div>
+          <div class="opt-price">
+            <div class="opt-num" id="nPro" aria-label="Pro Yearly Total">€187</div>
+            <div class="opt-mo" id="mPro">€10.39/mo effective</div>
+          </div>
+        </div>
+
+        <div class="opt-card best" id="cPlus">
+          <div>
+            <div class="opt-title">Pro Plus Yearly (AI Workspace Included) <span class="best-tag" id="tPlus">LOWEST TOTAL</span></div>
+            <div class="opt-sub" id="sPlus">€199.99/yr · Includes 2,000 AI credits/mo + Agent Mode</div>
+          </div>
+          <div class="opt-price">
+            <div class="opt-num" id="nPlus" aria-label="Pro Plus Total">€300</div>
+            <div class="opt-mo" id="mPlus">€16.67/mo effective</div>
+          </div>
+        </div>
+
+        <div class="opt-card" id="cLife">
+          <div>
+            <div class="opt-title">Lifetime (€99.99) + AI Add-On <span class="best-tag" id="tLife" style="display:none;">LOWEST TOTAL</span></div>
+            <div class="opt-sub" id="sLife">€99.99 one-time + €12.99/mo AI Workspace (2,000 cr/mo)</div>
+          </div>
+          <div class="opt-price">
+            <div class="opt-num" id="nLife" aria-label="Lifetime Total">€334</div>
+            <div class="opt-mo" id="mLife">€18.54/mo effective</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const fx = { EUR: { s: '€', r: 1 }, USD: { s: '$', r: 1.09 }, GBP: { s: '£', r: 0.85 } };
+  let curr = 'EUR';
+  const el = id => document.getElementById(id);
+
+  function fmt(eur) {
+    const { s, r } = fx[curr];
+    return s + (eur * r).toFixed(2);
+  }
+
+  function calcPackCost(totalCreds) {
+    if (totalCreds <= 0) return 0;
+    const p5k = Math.floor(totalCreds / 5000);
+    let rem = totalCreds % 5000;
+    let cost = p5k * 29.99;
+    if (rem > 2000) cost += 29.99;
+    else if (rem > 500) cost += 14.99;
+    else if (rem > 0) cost += 4.99;
+    return cost;
+  }
+
+  function update() {
+    const m = +el('months').value;
+    const cMo = +el('creds').value;
+    const yrs = m / 12;
+
+    el('lMonths').textContent = m + ' months';
+    el('lCred').textContent = cMo === 0 ? '0 credits/mo (Classic ASO only)' : cMo.toLocaleString() + ' credits/mo';
+
+    // 1. Pro Yearly + Credit Packs
+    const proBase = Math.ceil(yrs) * 49.99;
+    const proCreds = calcPackCost(cMo * m);
+    const proTotal = proBase + proCreds;
+
+    // 2. Pro Plus Yearly (includes 2,000 cr/mo)
+    const extraPlus = Math.max(0, cMo - 2000) * m;
+    const plusTotal = (199.99 * yrs) + calcPackCost(extraPlus);
+
+    // 3. Lifetime + AI Add-on (if credits > 0)
+    const aiAddon = cMo > 0 ? (12.99 * m + calcPackCost(Math.max(0, cMo - 2000) * m)) : 0;
+    const lifeTotal = 99.99 + aiAddon;
+
+    el('nPro').textContent = fmt(proTotal);
+    el('mPro').textContent = `${fmt(proTotal / m)}/mo effective`;
+    el('sPro').textContent = cMo > 0 ? `${Math.ceil(yrs)}× Pro Yearly + top-up packs for ${(cMo*m).toLocaleString()} credits` : `${Math.ceil(yrs)}× Pro Yearly (€49.99/yr) · Classic ASO tools`;
+
+    el('nPlus').textContent = fmt(plusTotal);
+    el('mPlus').textContent = `${fmt(plusTotal / m)}/mo effective`;
+
+    el('nLife').textContent = fmt(lifeTotal);
+    el('mLife').textContent = `${fmt(lifeTotal / m)}/mo effective`;
+    el('sLife').textContent = cMo > 0 ? `€99.99 one-time + €12.99/mo AI Workspace (${m} mo)` : `€99.99 one-time · Breaks even vs Pro Yearly after 24 months!`;
+
+    const arr = [
+      { id: 'cPro', tag: 'tPro', v: proTotal },
+      { id: 'cPlus', tag: 'tPlus', v: plusTotal },
+      { id: 'cLife', tag: 'tLife', v: lifeTotal }
+    ];
+    const minV = Math.min(...arr.map(x => x.v));
+    arr.forEach(x => {
+      const win = Math.abs(x.v - minV) < 0.01;
+      el(x.id).classList.toggle('best', win);
+      el(x.tag).style.display = win ? 'inline-block' : 'none';
+    });
+  }
+
+  document.querySelectorAll('#currSeg button').forEach(b => b.addEventListener('click', () => {
+    document.querySelectorAll('#currSeg button').forEach(x => x.classList.remove('active'));
+    b.classList.add('active'); curr = b.dataset.c; update();
+  }));
+  ['months','creds'].forEach(i => el(i).addEventListener('input', update));
+  update();
+</script>
+</body>
+</html>

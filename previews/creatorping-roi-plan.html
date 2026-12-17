@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CreatorPing — Dead-Link Recovery ROI & Best Plan Recommender</title>
+<style>
+  :root {
+    --bg: #f9fafb;
+    --card: #ffffff;
+    --border: #e5e7eb;
+    --emerald: #059669;
+    --emerald-dark: #065f46;
+    --emerald-soft: #ecfdf5;
+    --ink: #111827;
+    --muted: #4b5563;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    background-image: radial-gradient(#d1d5db 1px, transparent 1px);
+    background-size: 20px 20px;
+    color: var(--ink);
+    line-height: 1.5;
+  }
+  .top {
+    background: var(--emerald-dark);
+    color: #fff;
+    text-align: center;
+    padding: 8px 16px;
+    font-size: 13px;
+    font-weight: 600;
+  }
+  .nav {
+    background: #fff;
+    border-bottom: 1px solid var(--border);
+    padding: 14px 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .brand { font-weight: 800; font-size: 17px; display: flex; align-items: center; gap: 8px; }
+  .badge { background: var(--emerald-soft); color: var(--emerald); font-size: 12px; font-weight: 700; padding: 4px 10px; border-radius: 999px; border: 1px solid #a7f3d0; }
+  .wrap { max-width: 1020px; margin: 28px auto 60px; padding: 0 20px; }
+  .head { text-align: center; max-width: 700px; margin: 0 auto 24px; }
+  .head h1 { margin: 0 0 8px; font-size: 30px; letter-spacing: -0.02em; }
+  .head p { margin: 0; color: var(--muted); font-size: 14.5px; }
+  .grid { display: grid; grid-template-columns: 1.05fr 0.95fr; gap: 20px; }
+  @media (max-width: 780px) { .grid { grid-template-columns: 1fr; } }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 22px;
+    box-shadow: 0 4px 18px rgba(17,24,39,0.04);
+  }
+  .row { margin-bottom: 16px; }
+  .row-top { display: flex; justify-content: space-between; font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+  .val { color: var(--emerald); }
+  input[type="range"] { width: 100%; accent-color: var(--emerald); }
+  .loss-box {
+    background: #fff;
+    border: 2px solid var(--emerald);
+    border-radius: 14px;
+    padding: 20px;
+    margin-bottom: 16px;
+  }
+  .loss-k { font-size: 11.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--emerald); }
+  .loss-num { font-size: 38px; font-weight: 800; color: var(--ink); margin: 4px 0; }
+  .roi-pill {
+    display: inline-block;
+    background: var(--emerald-soft);
+    color: var(--emerald-dark);
+    font-size: 12.5px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 999px;
+    margin-top: 4px;
+  }
+  .plans { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 14px; }
+  @media (max-width: 600px) { .plans { grid-template-columns: 1fr; } }
+  .plan {
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px;
+    background: var(--bg);
+    font-size: 12.5px;
+  }
+  .plan.win {
+    border-color: var(--emerald);
+    background: var(--emerald-soft);
+    box-shadow: 0 0 0 2px rgba(5,150,105,0.14);
+  }
+  .plan-name { font-weight: 800; font-size: 13px; margin-bottom: 2px; }
+  .plan-p { font-size: 18px; font-weight: 800; color: var(--emerald-dark); }
+  .fix-note {
+    margin-top: 16px;
+    background: #f0fdf4;
+    border: 1px solid #bbf7d0;
+    border-radius: 10px;
+    padding: 12px 14px;
+    font-size: 12.5px;
+    color: var(--emerald-dark);
+  }
+  code { background: rgba(6,95,70,0.09); padding: 1px 5px; border-radius: 4px; font-size: 11.5px; }
+</style>
+</head>
+<body>
+  <div class="top">NEWYEAR40 active: 40% off Creator Pro ($4.05/mo billed yearly) · Embedded /pricing ROI Recommender Preview</div>
+  <div class="nav">
+    <div class="brand">CreatorPing <span style="font-weight:400;color:var(--muted);font-size:13px;">/pricing upgrade preview</span></div>
+    <span class="badge">Fixes occluded Cookie Accept + /en/pricing 404</span>
+  </div>
+
+  <div class="wrap">
+    <div class="head">
+      <h1>How much are dead YouTube affiliate links costing you?</h1>
+      <p>Connects your affiliate leak math directly to the right CreatorPing plan—comparing the <strong>$5 48h Pass</strong>, <strong>Creator Pro ($4.05/mo)</strong>, and <strong>$39 Lifetime Deal</strong> right on <code>/pricing</code>.</p>
+    </div>
+
+    <div class="grid">
+      <div class="card">
+        <div class="row">
+          <div class="row-top"><span>YouTube channels managed</span><span class="val" id="lChan">2 channels</span></div>
+          <input type="range" id="chans" min="1" max="30" step="1" value="2">
+        </div>
+
+        <div class="row">
+          <div class="row-top"><span>Total videos with affiliate links</span><span class="val" id="lVid">180 videos</span></div>
+          <input type="range" id="vids" min="20" max="2000" step="20" value="180">
+        </div>
+
+        <div class="row">
+          <div class="row-top"><span>Monthly views across back-catalog</span><span class="val" id="lViews">120,000 views/mo</span></div>
+          <input type="range" id="views" min="10000" max="1000000" step="10000" value="120000">
+        </div>
+
+        <div class="row">
+          <div class="row-top"><span>Estimated dead affiliate link rate</span><span class="val" id="lDead">12%</span></div>
+          <input type="range" id="dead" min="3" max="35" step="1" value="12">
+        </div>
+
+        <div class="row" style="margin-bottom:0;">
+          <div class="row-top"><span>Average EPC (Earnings per click)</span><span class="val" id="lEpc">$0.35</span></div>
+          <input type="range" id="epc" min="0.10" max="1.50" step="0.05" value="0.35">
+        </div>
+
+        <div class="fix-note">
+          <strong>Included in the $45 Launch Fix:</strong><br>
+          1) Fix z-index/bottom offset so the green Support bubble never occludes the Cookie Consent <code>Accept</code> button.<br>
+          2) Fix <code>/en/pricing</code> returning <code>404</code> (redirect cleanly to <code>/pricing</code>).<br>
+          3) Embed this ROI &rarr; Plan Recommender directly above your pricing cards.
+        </div>
+      </div>
+
+      <div>
+        <div class="loss-box">
+          <div class="loss-k">Recoverable Affiliate Revenue Leaking Every Month</div>
+          <div class="loss-num" id="leakMo">$151 / mo</div>
+          <div style="font-size:13px;color:var(--muted);" id="leakYr">~$1,814 lost per year (assuming 3% description link CTR)</div>
+          <div class="roi-pill" id="roiPill">Creator Pro ($4.05/mo) pays for itself in 19 hours!</div>
+
+          <div class="plans">
+            <div class="plan" id="pPass">
+              <div class="plan-name">48h Pass</div>
+              <div class="plan-p">$5</div>
+              <div>1-time cleanup (500 vids)</div>
+            </div>
+            <div class="plan win" id="pPro">
+              <div class="plan-name">Creator Pro</div>
+              <div class="plan-p">$4.05<span style="font-size:11px;">/mo</span></div>
+              <div>5 ch · 500 vids · 6h scans</div>
+            </div>
+            <div class="plan" id="pAgency">
+              <div class="plan-name">Agency / LTD</div>
+              <div class="plan-p" id="pThirdPrice">$39</div>
+              <div id="pThirdSub">AppSumo LTD (Pro limits)</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+<script>
+  const el = id => document.getElementById(id);
+  const ids = ['chans','vids','views','dead','epc'];
+  function update() {
+    const c = +el('chans').value;
+    const v = +el('vids').value;
+    const vw = +el('views').value;
+    const d = +el('dead').value / 100;
+    const epc = +el('epc').value;
+
+    el('lChan').textContent = c + (c === 1 ? ' channel' : ' channels');
+    el('lVid').textContent = v.toLocaleString() + ' videos';
+    el('lViews').textContent = vw.toLocaleString() + ' views/mo';
+    el('lDead').textContent = Math.round(d * 100) + '%';
+    el('lEpc').textContent = '$' + epc.toFixed(2);
+
+    const clicks = vw * 0.03;
+    const leakMo = clicks * d * epc;
+    const leakYr = leakMo * 12;
+
+    el('leakMo').textContent = '$' + Math.round(leakMo).toLocaleString() + ' / mo';
+    el('leakYr').textContent = `~$${Math.round(leakYr).toLocaleString()} lost per year (at 3% description CTR)`;
+
+    ['pPass','pPro','pAgency'].forEach(id => el(id).classList.remove('win'));
+    if (c > 5 || v > 500) {
+      el('pAgency').classList.add('win');
+      el('pThirdPrice').innerHTML = '$13.05<span style="font-size:11px;">/mo</span>';
+      el('pThirdSub').textContent = 'Agency/MCN (25 ch · 1,500 vids)';
+      const mult = Math.max(1, Math.round(leakMo / 13.05));
+      el('roiPill').textContent = `Recommended: Agency/MCN ($13.05/mo) — ${mult}× monthly ROI!`;
+    } else if (leakMo < 25) {
+      el('pPass').classList.add('win');
+      el('pThirdPrice').textContent = '$39';
+      el('pThirdSub').textContent = 'AppSumo LTD (1-time)';
+      el('roiPill').textContent = `Recommended: $5 48h Full Channel Pass — instant 1-time cleanup!`;
+    } else {
+      el('pPro').classList.add('win');
+      el('pThirdPrice').textContent = '$39';
+      el('pThirdSub').textContent = 'AppSumo LTD (9.6-mo breakeven)';
+      const hrs = Math.max(1, Math.round((4.05 / Math.max(1, leakMo)) * 720));
+      el('roiPill').textContent = `Recommended: Creator Pro ($4.05/mo w/ NEWYEAR40) — pays back in ~${hrs}h!`;
+    }
+  }
+  ids.forEach(i => el(i).addEventListener('input', update));
+  update();
+</script>
+</body>
+</html>
